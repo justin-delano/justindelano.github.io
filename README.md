@@ -21,7 +21,7 @@ software/<slug>/index.html  one page per software project
 assets/css/site.css         every style, tokens at the top
 assets/js/track.js          the timeline on the landing page
 assets/js/github-stats.js   live star and download counts
-assets/fonts/               Source Serif 4 and IBM Plex Sans, SIL OFL
+assets/fonts/               EB Garamond and IBM Plex Sans, SIL OFL
 files/pdf/                  CV
 ```
 
