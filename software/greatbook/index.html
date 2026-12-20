@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greatbook &ndash; Justin Delano</title>
+  <meta name="description" content="Greatbook is a gradebook for K-12 teachers that keeps every score on the teacher's own computer.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://justindelano.com/software/greatbook/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/SourceSerif4-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- site-header: keep identical on every page; only aria-current moves -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="/">Justin Delano</a>
+    <nav aria-label="Site">
+      <a href="/research/">Research</a>
+      <a href="/software/" aria-current="true">Software</a>
+      <a href="/files/pdf/JustinDelanoCV.pdf">CV</a>
+    </nav>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+
+    <div class="page-head">
+      <p class="crumb"><a href="/software/">Software</a></p>
+      <h1>Greatbook</h1>
+      <p class="statement">A gradebook for K&ndash;&NoBreak;12 teachers that keeps every score on the teacher&rsquo;s own computer.</p>
+      <p class="meta">2026 to present. Desktop app for Windows and macOS, and an installable web app for Chromebooks.</p>
+    </div>
+
+    <figure class="figure">
+      <img src="/assets/images/greatbook-grid.webp" alt="The Greatbook grade grid: students in rows, assignments in columns, each assignment tagged with a learning standard." width="1800" height="1013">
+      <figcaption class="meta">The grade grid. Each assignment carries the standard it assesses.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>I build Greatbook together with K&ndash;&NoBreak;12 teachers and specialists. It covers standards-based grading alongside points and percentages, benchmark assessments, behavior notes, family contact logs, scheduling, and lesson planning. Report cards and trend charts are produced from the same data.</p>
+      <p>Teachers use it to run their classrooms day to day, to spot trends in student work, and to prepare for family conferences and student support meetings.</p>
+
+      <h2>How it is built</h2>
+      <p>One React and TypeScript application ships in two shells: a Tauri desktop app with an installer and signed updates, and a progressive web app for Chromebooks. It works offline.</p>
+      <p>Storage is local-first. The gradebook is a file the teacher owns, and the free app has no server and no account. Every file is validated when it loads, and older files are carried forward through numbered migrations.</p>
+      <p>Sync between two computers goes through the teacher&rsquo;s own Google Drive. Two copies are reconciled against their common ancestor, and when the same gradebook was changed in both places the app stops and asks.</p>
+
+      <h2>Privacy</h2>
+      <p>Student information stays on the teacher&rsquo;s computer and, if they turn it on, in their own Google Drive. The source is public so that anyone can check this.</p>
+    </div>
+
+    <dl class="facts">
+      <dt>Role</dt>
+      <dd>Developer</dd>
+      <dt>Built with</dt>
+      <dd>React, TypeScript, Vite, Tauri (Rust), Cloudflare Workers</dd>
+      <dt>Links</dt>
+      <dd><a href="https://doublespaced.app/greatbook/">doublespaced.app/greatbook</a>, <a href="https://doublespaced.app/greatbook/guide.html">guide</a>, <a href="https://github.com/doublespacedapp/greatbook">source</a></dd>
+    </dl>
+
+  </main>
+
+  <!-- site-footer: keep identical on every page -->
+  <footer class="site-footer meta">
+    <span>Justin Delano, Boston, Massachusetts</span>
+    <span>Updated December 2026</span>
+  </footer>
+  <!-- /site-footer -->
+
+</div>
+</body>
+</html>
