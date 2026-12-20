@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PARP trapping kinetics &ndash; Justin Delano</title>
+  <meta name="description" content="How strongly a PARP inhibitor traps PARP1 on damaged DNA is governed by its dissociation rate constant, not by physical stalling.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://justindelano.com/research/parp-trapping/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/SourceSerif4-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- site-header: keep identical on every page; only aria-current moves -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="/">Justin Delano</a>
+    <nav aria-label="Site">
+      <a href="/research/" aria-current="true">Research</a>
+      <a href="/software/">Software</a>
+      <a href="/files/pdf/JustinDelanoCV.pdf">CV</a>
+    </nav>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+
+    <div class="page-head">
+      <p class="crumb"><a href="/research/">Research</a></p>
+      <h1>PARP trapping kinetics</h1>
+      <p class="statement">Why some PARP inhibitors hold PARP1 on damaged DNA far more strongly than others: it follows from how fast the drug lets go, not from the drug physically stalling the enzyme.</p>
+      <p class="meta">Co-first author. <a href="https://doi.org/10.1016/j.chembiol.2023.12.019"><i>Cell Chemical Biology</i></a>, 2024.</p>
+    </div>
+
+    <div class="prose">
+      <p>PARP inhibitors are thought to kill cancer cells mainly by trapping PARP1 at sites of DNA damage, and clinically useful inhibitors differ enormously in how much they trap. The usual explanation was that some drugs lock the enzyme onto the DNA, but that account did not fit what the drugs do in cells.</p>
+      <p>Measuring PARP1 binding and drug dissociation at damage sites in live cells showed that trapping tracks the inhibitor&rsquo;s dissociation rate constant. The mechanism is kinetic: an inhibitor-bound PARP1 cannot make the PAR chains that would recruit the proteins that normally displace it, so each time it releases the DNA it simply rebinds. Repeated rebinding, rather than a stalled complex, produces what is observed as trapping. That reframes trapping potency as a question of how long a drug stays bound within the DNA-damage condensate, and points at condensate protein recruitment as a route to resistance.</p>
+      <p>I developed and ran the kinetic models and simulations with Matt Dubach, showing that repeated rebinding is enough to account for the differences in trapping between inhibitors.</p>
+    </div>
+
+    <dl class="facts">
+      <dt>Role</dt>
+      <dd>Co-first author. Kinetic modeling and simulations.</dd>
+      <dt>Paper</dt>
+      <dd><a href="https://doi.org/10.1016/j.chembiol.2023.12.019"><i>Cell Chemical Biology</i> 31(7):1373&ndash;1382 (2024)</a>. Author manuscript at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11259578/">PMC</a>.</dd>
+      <dt>Preprint</dt>
+      <dd><a href="https://doi.org/10.1101/2022.04.27.489674">bioRxiv, 2022</a></dd>
+      <dt>Code</dt>
+      <dd><a href="https://github.com/dubachLab/parpTrapping/">dubachLab/parpTrapping</a></dd>
+      <dt>Citation</dt>
+      <dd>Gopal AA*, Fernandez B*, Delano J*, Weissleder R, Dubach JM. PARP trapping is governed by the PARP inhibitor dissociation rate constant. <i>Cell Chemical Biology</i> 31(7):1373&ndash;1382, 2024.</dd>
+    </dl>
+
+  </main>
+
+  <!-- site-footer: keep identical on every page -->
+  <footer class="site-footer meta">
+    <span>Justin Delano, Boston, Massachusetts</span>
+    <span>Updated December 2026</span>
+  </footer>
+  <!-- /site-footer -->
+
+</div>
+</body>
+</html>
