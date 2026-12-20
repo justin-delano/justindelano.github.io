@@ -32,19 +32,20 @@
     <div class="page-head">
       <p class="crumb"><a href="/research/">Research</a></p>
       <h1>varACCESS</h1>
-      <p class="statement">Measuring how thousands of genetic variants change chromatin accessibility in one pooled experiment, by recording accessibility as deaminase edits in the DNA itself.</p>
+      <p class="statement">A pooled assay for what genetic variants do to chromatin accessibility, read out as deaminase edits in the DNA.</p>
       <p class="meta">First author. <a href="https://doi.org/10.64898/2026.12.07.772032">bioRxiv preprint</a>, December 2026. Under review.</p>
     </div>
 
     <figure class="figure">
-      <div class="figure-gap">Figure to add: the assay schematic from figure 1 of the preprint.</div>
+      <img src="/assets/images/varaccess-fig1.webp" alt="Figure 1 of the preprint: a barcoded sequence library is integrated by lentivirus, DddA edits cytosines at a rate that depends on accessibility, the edits are sequenced, and four panels show replicate agreement, editing by sequence class, the effect of random substitutions, and agreement with HepG2 ATAC-seq." width="1280" height="612">
+      <figcaption class="meta">Figure 1 of the preprint. Panel a is the assay; b to e are replicate agreement, editing by sequence class, the effect of random substitutions on promoter editing, and agreement with HepG2 ATAC-seq.</figcaption>
     </figure>
 
     <div class="prose">
-      <p>Most variants that genome-wide association studies turn up sit outside genes, and the usual explanation is that they change how accessible the surrounding chromatin is to the proteins that regulate transcription. Testing that explanation one variant at a time does not scale to the number of candidates.</p>
-      <p>varACCESS reads accessibility as a chemical mark on the DNA itself. A designed library of sequences is integrated into the genome, and a deaminase converts cytosines within the sequences at a rate that depends on how accessible each one is. The edits stay in the DNA, so accessibility and identity are read from the same molecule and thousands of variant pairs can be measured together.</p>
-      <p>In HepG2 cells the assay covered 7,499 sequences spanning 3,413 variant pairs at 2,041 genomic loci. Its readout tracked endogenous ATAC-seq accessibility, agreed with the reported direction of effect at 86% of liver chromatin-accessibility QTLs, and matched published saturation mutagenesis of promoter variants in <i>LDLR</i> at a Spearman correlation of 0.84.</p>
-      <p>I led the project. I designed and optimized the library, then built the analysis pipeline that turns the sequencing reads into accessibility scores, tests them, and benchmarks the assay against existing methods.</p>
+      <p>GWAS hits mostly land outside genes. The usual reading is that they shift how open the surrounding chromatin is, which is testable, but not one variant at a time at the rate the hits pile up.</p>
+      <p>varACCESS writes accessibility into the DNA. A designed library goes into the genome by lentivirus, and DddA edits cytosines inside each sequence at a rate that follows how open it is. The edits and the barcode sit on the same molecule, so one sequencing run covers the whole library.</p>
+      <p>In HepG2 cells that was 7,499 sequences, 3,413 variant pairs, 2,041 loci. The scores tracked ATAC-seq accessibility at the same sites. They agreed with the published direction of effect for 86% of liver caQTLs, and matched a saturation mutagenesis of the <i>LDLR</i> promoter at &rho; = 0.84.</p>
+      <p>I designed the library and optimized it, and wrote the pipeline that scores the reads, tests them and measures the assay against the alternatives.</p>
     </div>
 
     <dl class="facts">
