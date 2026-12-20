@@ -9,7 +9,7 @@
   const figure = document.getElementById("track");
   if (!figure) return;
 
-  const DOMAIN = [2018, 2027.75];
+  const DOMAIN = [2018, 2027.5];
   const NOW = (function () {
     const d = new Date();
     const start = new Date(d.getFullYear(), 0, 1);
@@ -52,7 +52,9 @@
       ],
     },
     {
-      name: "Papers",
+      // Papers (circles) and talks (diamonds) share one row: separately each was
+      // mostly empty, and they cluster in the same years.
+      name: "Papers, talks",
       cls: "t-papers",
       rows: [[
         { kind: "lollipop", at: 2020.1, href: "#pub-naidu-2020",
@@ -69,12 +71,6 @@
         // Add one when the preprint goes up.
         { kind: "lollipop", at: 2026.94, open: true, href: "#pub-varaccess-2026",
           title: "bioRxiv preprint, December 2026: varACCESS" },
-      ]],
-    },
-    {
-      name: "Talks",
-      cls: "t-talks",
-      rows: [[
         { kind: "diamond", at: 2026.54, href: "#talk-ismb-2026",
           title: "Talk at ISMB, July 2026" },
         { kind: "diamond", at: 2026.79, href: "#talk-necb-2026",
@@ -206,9 +202,11 @@
             } else {
               head = '<circle class="t-head' + (f.open ? " t-head-open" : "") + '" cx="' + cx + '" cy="' + headY + '" r="4.5"/>';
             }
+            // Talks sit in the papers row, so they carry their own color.
+            const markCls = f.kind === "diamond" ? "t-mark t-talks" : "t-mark";
             const inner =
               '<circle class="t-hit" cx="' + cx + '" cy="' + (y + rowH / 2 - 3) + '" r="12"/>' +
-              '<g class="t-mark"><line class="t-stem" x1="' + cx + '" y1="' + base + '" x2="' + cx + '" y2="' + (headY + 4.5) + '"/>' + head + "</g>";
+              '<g class="' + markCls + '"><line class="t-stem" x1="' + cx + '" y1="' + base + '" x2="' + cx + '" y2="' + (headY + 4.5) + '"/>' + head + "</g>";
             body.push(link(f, inner));
           }
         });
