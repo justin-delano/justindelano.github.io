@@ -32,14 +32,12 @@
     <div class="page-head">
       <p class="crumb"><a href="/research/">Research</a></p>
       <h1>PAMmla</h1>
-      <p class="statement">A model that predicts which DNA motif a Cas9 variant will recognize, over 64 million variants, with a web interface for picking one.</p>
+      <p class="statement">Machine learning prediction of Cas9 PAM preference across 64 million engineered variants, with a public web interface.</p>
       <p class="meta">Co-author; I built the web interface. <a href="https://doi.org/10.1038/s41586-025-09021-y"><i>Nature</i></a>, 2025.</p>
     </div>
 
     <div class="prose">
-      <p>Cas9 only cuts next to a short motif, the PAM, which limits where you can aim it. Engineered variants that accept more PAMs widen the range, but a loose enzyme also cuts in more places you did not want. Often what you want is a fussy one that matches the motif at your target.</p>
-      <p>The study characterized close to a thousand engineered SpCas9 variants and trained a network, PAMmla, from amino acid sequence to PAM preference. That gives predictions for 64 million variants nobody has made. Enzymes picked out of it edit human cells efficiently with fewer off-targets than the existing engineered ones. The paper designs one that hits the <i>RHO</i> P23H allele and leaves the healthy copy alone.</p>
-      <p>I built the web interface with Rachel Silverstein and Luca Pinello. It is how most people get at the model: put in a target site and it returns the variants predicted to recognize it, or look up the PAM profile of a variant you already have. About 1,300 researchers have used it.</p>
+      <p>Cas9 can only cut next to a short DNA motif called a PAM, which limits where in the genome it can be aimed; engineered variants that accept more motifs widen the range but cut in more unintended places. PAMmla is a machine learning model that predicts PAM preference from a Cas9 variant&rsquo;s amino acid sequence, trained on close to 1,000 characterized engineered SpCas9 variants and extended to predictions for 64 million, from which enzymes can be selected that edit efficiently in human cells with lower off-target activity than existing engineered variants; the paper applies this to targeting the <i>RHO</i> P23H allele while sparing the healthy copy. I delivered the public web interface with Rachel Silverstein and Luca Pinello, which returns the predicted variants for a target site or the predicted PAM profile of a specified variant, and has been used by over 1,300 researchers worldwide.</p>
     </div>
 
     <dl class="facts">

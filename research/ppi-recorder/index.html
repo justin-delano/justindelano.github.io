@@ -33,8 +33,7 @@
       <p class="meta">First author. Under review. The manuscript is not public yet, so this page covers the approach and leaves out the findings.</p>
     </div>
     <div class="prose">
-      <p>PPI Recorder measures protein&ndash;protein interactions in pooled format. Two proteins are tagged such that proximity drives base editing of a reporter transcript, recording the interaction as sequence. One experiment covers many protein pairs across coding variants, drug treatments, and mammalian cell types.</p>
-      <p>I developed PyroPPI, a Bayesian modeling package in NumPyro and JAX that estimates interaction signal and variant effects from the pooled counts. The model is hierarchical, so pairs with low coverage are shrunk toward the population, and each estimate carries a posterior interval. Fits run on a single GPU.</p>
+      <p>Sequencing turns up far more coding variants than anyone can test, and whether a variant disrupts a protein&rsquo;s interactions is usually answered one pair at a time. PPI Recorder records protein&ndash;protein interactions through proximity-dependent RNA editing: when two tagged proteins come together, the event is written into RNA as a base edit, so many pairs are read out as sequence from a single pooled experiment, across coding variants, drug treatments, and mammalian cell types. I developed PyroPPI, an open-source Bayesian modeling package built in NumPyro and JAX that estimates interaction signal and variant effects from the pooled sequencing data, with hierarchical shrinkage across pairs and a posterior interval on every estimate.</p>
       <p>Results, the preprint, and the code will be posted when the manuscript is public.</p>
     </div>
     <dl class="facts">

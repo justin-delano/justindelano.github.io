@@ -37,9 +37,7 @@
       <figcaption class="meta">Figure 1 from the preprint: assay schematic (a), replicate correlation (b), editing by sequence class (c), effect of random substitutions on promoter editing (d), and correlation with HepG2 ATAC-seq (e).</figcaption>
     </figure>
     <div class="prose">
-      <p>varACCESS measures chromatin accessibility for thousands of designed sequences in one pooled experiment. A barcoded library is integrated by lentivirus, and DddA deaminates cytosines within each sequence at a rate proportional to its accessibility. Edits and barcode are sequenced from the same molecule.</p>
-      <p>In HepG2 cells we assayed 7,499 sequences covering 3,413 variant pairs at 2,041 loci. varACCESS editing correlated with ATAC-seq at the same sites, recovered the reported direction of effect for 86% of liver caQTLs, and matched saturation mutagenesis of the <i>LDLR</i> promoter (<span class="sym">&rho;</span> = 0.84).</p>
-      <p>I designed and optimized the library, and wrote the analysis pipeline: accessibility scoring, statistical testing, and benchmarking against existing assays.</p>
+      <p>Most genetic variants linked to human traits sit outside genes, where they are thought to act by changing how accessible the surrounding DNA is to the proteins that regulate transcription. varACCESS tests this at scale: a library of designed sequences is integrated into the genome, and a deaminase marks each sequence with cytosine edits at a rate set by its accessibility, so thousands of variants are measured in a single pooled experiment. In HepG2 cells it screened 7,499 sequences covering 3,413 variant pairs at 2,041 independent loci, tracked endogenous accessibility mapped by ATAC-seq, matched the reported direction of effect at 86% of liver chromatin accessibility QTLs, and agreed with published saturation mutagenesis for <i>LDLR</i> promoter variants (<span class="sym">&rho;</span> = 0.84). I designed and optimized the library and built the analysis pipeline for accessibility scoring, statistical testing, and benchmarking against existing assays.</p>
     </div>
     <dl class="facts">
       <dt>Role</dt>

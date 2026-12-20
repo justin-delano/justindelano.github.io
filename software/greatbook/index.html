@@ -42,16 +42,11 @@
     </figure>
 
     <div class="prose">
-      <p>I build Greatbook with K&ndash;&NoBreak;12 teachers and specialists. It handles standards-based grading next to ordinary points and percentages, plus benchmark assessments, behavior notes, family contact logs, scheduling and lesson planning. Report cards and trend charts come off the same data.</p>
-      <p>Teachers run their classrooms on it day to day, and use it to get ready for family conferences and student support meetings.</p>
-
+      <p>I build Greatbook with K&ndash;&NoBreak;12 teachers and specialists. It covers standards-based grading alongside points and percentages, benchmark assessments, behavior tracking, family contact logs, scheduling, and lesson planning, with report cards and trend charts generated from the same data.</p>
       <h2>How it is built</h2>
-      <p>One React and TypeScript codebase ships in two shells: a Tauri desktop app with a real installer and signed updates, and a progressive web app for Chromebooks. It works offline.</p>
-      <p>The gradebook is a file the teacher owns. The free app has no server and no account. Files are checked on load, and older ones are carried forward through numbered migrations.</p>
-      <p>Sync between two computers goes through the teacher&rsquo;s own Google Drive. Two copies are reconciled against their common ancestor, and when the same gradebook changed in both places the app stops and asks rather than guessing.</p>
-
+      <p>One React and TypeScript codebase ships two ways: a Tauri desktop app with a signed installer and auto-updates, and an installable web app for Chromebooks. It works offline. The gradebook is a file the teacher owns, validated on load and migrated forward by version, and the free app has no server and no account. Sync between machines goes through the teacher&rsquo;s own Google Drive, reconciling two copies against their common ancestor and stopping to ask when the same gradebook changed in both places.</p>
       <h2>Privacy</h2>
-      <p>Student information stays on the teacher&rsquo;s computer and, if they turn it on, in their own Google Drive. The source is public so that anyone can check this.</p>
+      <p>Student information stays on the teacher&rsquo;s computer and, if they turn it on, in their own Google Drive. The source is public so that anyone can verify this.</p>
     </div>
 
     <dl class="facts">
