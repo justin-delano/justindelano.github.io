@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jdgenometracks &ndash; Justin Delano</title>
+  <meta name="description" content="jdgenometracks is a Python package for plotting genomic tracks with Plotly or Matplotlib from one set of track definitions.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://justindelano.com/software/jdgenometracks/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/SourceSerif4-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- site-header: keep identical on every page; only aria-current moves -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="/">Justin Delano</a>
+    <nav aria-label="Site">
+      <a href="/research/">Research</a>
+      <a href="/software/" aria-current="true">Software</a>
+      <a href="/files/pdf/JustinDelanoCV.pdf">CV</a>
+    </nav>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+
+    <div class="page-head">
+      <p class="crumb"><a href="/software/">Software</a></p>
+      <h1>jdgenometracks</h1>
+      <p class="statement">A Python package for plotting genomic tracks with Plotly or Matplotlib from one set of track definitions.</p>
+      <p class="meta">2024. Version 0.2.1 on PyPI.</p>
+    </div>
+
+    <div class="prose">
+      <p>jdgenometracks describes each track once and draws it with either backend, so an interactive plot for exploring the data and a static figure for a paper come from the same definitions.</p>
+      <p>It reads BED and bedGraph files, draws them as points, lines, or boxes, and adds axis and spacer tracks. Tracks can be arranged in several columns to compare regions or samples side by side.</p>
+
+<pre><code>import jdgenometracks as jdg
+
+tracks = [
+    jdg.TrackFactory.create_track(
+        file_path="signal.bedgraph",
+        track_name="Signal",
+        track_type="bedgraph",
+        plot_type="points",
+    ),
+    jdg.TrackFactory.create_track(
+        file_path="peaks.bed",
+        track_name="Peaks",
+        track_type="bed",
+    ),
+    jdg.TrackFactory.create_track(
+        track_name="Axis",
+        track_type="axis",
+        axis_type="verbose",
+    ),
+]
+
+fig = jdg.PlotlyPlotter(tracks, total_height=800).plot_all_tracks()
+fig.show()</code></pre>
+
+      <p>The same list of tracks can be handed to <code>jdg.MPLPlotter</code> for a Matplotlib figure. The package is cited in the methods of the <a href="/research/crispr-clear/">CRISPR-CLEAR</a> paper, where it drew the screen plots.</p>
+    </div>
+
+    <dl class="facts">
+      <dt>Role</dt>
+      <dd>Author</dd>
+      <dt>Built with</dt>
+      <dd>Python, Plotly, Matplotlib</dd>
+      <dt>Install</dt>
+      <dd><code>pip install jdgenometracks</code></dd>
+      <dt>Links</dt>
+      <dd><a href="https://github.com/justin-delano/jdgenometracks">Source</a>, <a href="https://pypi.org/project/jdgenometracks/">PyPI</a></dd>
+    </dl>
+
+  </main>
+
+  <!-- site-footer: keep identical on every page -->
+  <footer class="site-footer meta">
+    <span>Justin Delano, Boston, Massachusetts</span>
+    <span>Updated December 2026</span>
+  </footer>
+  <!-- /site-footer -->
+
+</div>
+</body>
+</html>
