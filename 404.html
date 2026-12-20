@@ -1,25 +1,45 @@
----
-permalink: /404.html
-layout: default
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found &ndash; Justin Delano</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/SourceSerif4-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div class="page">
 
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
+  <!-- site-header: keep identical on every page; only aria-current moves -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="/">Justin Delano</a>
+    <nav aria-label="Site">
+      <a href="/research/">Research</a>
+      <a href="/software/">Software</a>
+      <a href="/files/pdf/JustinDelanoCV.pdf">CV</a>
+    </nav>
+  </header>
+  <!-- /site-header -->
 
-<div class="container">
-  <h1>404</h1>
+  <main id="main">
+    <div class="page-head">
+      <h1>Page not found</h1>
+      <p class="statement">There is nothing at this address. Try <a href="/">the front page</a>, <a href="/research/">research</a>, or <a href="/software/">software</a>.</p>
+    </div>
+  </main>
 
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
+  <!-- site-footer: keep identical on every page -->
+  <footer class="site-footer meta">
+    <span>Justin Delano, Boston, Massachusetts</span>
+    <span>Updated December 2026</span>
+  </footer>
+  <!-- /site-footer -->
+
 </div>
+</body>
+</html>
