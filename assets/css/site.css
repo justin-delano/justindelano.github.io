@@ -40,11 +40,9 @@
   --wash: #f3f4f6;       /* quiet fill behind code and figures */
   --link: #1a4fbf;       /* the one link color */
 
-  /* Nucleotide colors, used only inside the timeline track. */
-  --base-a: #2c8a4b;     /* training */
-  --base-c: #2a5fd0;     /* labs */
-  --base-g: #b8700d;     /* talks */
-  --base-t: #c23a33;     /* papers */
+  /* The two bases in the C-to-T edit on the name. */
+  --base-c: #2a5fd0;
+  --base-t: #c23a33;
 
   /* Garamond sits small on the body and runs light, so the base size is
      larger than it would be for a screen-first serif, and headings take a
