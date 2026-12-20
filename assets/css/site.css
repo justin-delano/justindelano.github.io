@@ -246,6 +246,11 @@ code {
     padding-block: 2rem 2rem;
   }
 
+  .intro-text p:first-of-type,
+  .page-head .statement {
+    font-size: 1.2rem;
+  }
+
   .portrait {
     order: -1;
     width: 5.5rem;
@@ -490,6 +495,30 @@ code {
 
 .prose li {
   margin-bottom: 0.3em;
+}
+
+.prose pre {
+  margin: 0 0 1.2em;
+  padding: 0.9rem 1rem;
+  background: var(--wash);
+  font: 0.8rem/1.55 var(--mono);
+  overflow-x: auto;
+  tab-size: 4;
+}
+
+.prose pre code {
+  font: inherit;
+  background: none;
+  padding: 0;
+}
+
+.list {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+}
+
+.list + .prose {
+  margin-top: 2.5rem;
 }
 
 .facts {
