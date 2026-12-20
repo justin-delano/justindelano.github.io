@@ -65,10 +65,10 @@
           title: "Nature, 2025: custom CRISPR-Cas9 PAM variants (PAMmla)" },
         { kind: "lollipop", at: 2026.17, href: "#pub-becerra-2026",
           title: "Nature Communications, 2026: nucleotide-resolution mapping of regulatory elements (CRISPR-CLEAR)" },
+        // PPI Recorder has no public posting date, so it has no marker here.
+        // Add one when the preprint goes up.
         { kind: "lollipop", at: 2026.94, open: true, href: "#pub-varaccess-2026",
-          title: "bioRxiv preprint, 2026: varACCESS" },
-        { kind: "lollipop", at: 2026.4, open: true, href: "#pub-ppi-recorder-2026",
-          title: "Under review, 2026: PPI Recorder" },
+          title: "bioRxiv preprint, December 2026: varACCESS" },
       ]],
     },
     {
