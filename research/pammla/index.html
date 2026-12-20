@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAMmla &ndash; Justin Delano</title>
+  <meta name="description" content="PAMmla predicts the PAM preference of 64 million engineered Cas9 variants. I built the public web interface for exploring those predictions.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://justindelano.com/research/pammla/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/SourceSerif4-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- site-header: keep identical on every page; only aria-current moves -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="/">Justin Delano</a>
+    <nav aria-label="Site">
+      <a href="/research/" aria-current="true">Research</a>
+      <a href="/software/">Software</a>
+      <a href="/files/pdf/JustinDelanoCV.pdf">CV</a>
+    </nav>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+
+    <div class="page-head">
+      <p class="crumb"><a href="/research/">Research</a></p>
+      <h1>PAMmla</h1>
+      <p class="statement">A machine learning model that predicts which DNA motifs a Cas9 variant will recognize, across 64 million possible variants, with a web interface for designing an enzyme to fit a target.</p>
+      <p class="meta">Co-author; I built the web interface. <a href="https://doi.org/10.1038/s41586-025-09021-y"><i>Nature</i></a>, 2025.</p>
+    </div>
+
+    <div class="prose">
+      <p>Cas9 can only cut next to a short motif called a PAM, which limits where in the genome it can be aimed. Engineered variants that accept many PAMs widen that range, but a promiscuous enzyme is also more likely to cut somewhere it should not. The useful enzyme is often the narrow one that recognizes exactly the motif at the intended target and little else.</p>
+      <p>The study built and characterized close to a thousand engineered SpCas9 variants, then trained a neural network, PAMmla, that maps a variant&rsquo;s amino acid sequence to its PAM preference. That model extends the measured set to predictions for 64 million possible variants, from which enzymes can be chosen that edit efficiently in human cells with fewer off-target effects than existing engineered variants. The paper demonstrates the approach by designing an enzyme that targets the <i>RHO</i> P23H allele while sparing the healthy copy.</p>
+      <p>With Rachel Silverstein and Luca Pinello I created the web interface for PAMmla, which is how most people reach the model: enter a target site and get the variants predicted to recognize it, or look up the predicted PAM profile of a variant you already have. More than 1,300 researchers have used it.</p>
+    </div>
+
+    <dl class="facts">
+      <dt>Role</dt>
+      <dd>Co-author. Created the web interface with R. A. Silverstein and L. Pinello.</dd>
+      <dt>Web tool</dt>
+      <dd><a href="https://pammla.streamlit.app/">pammla.streamlit.app</a></dd>
+      <dt>Paper</dt>
+      <dd><a href="https://doi.org/10.1038/s41586-025-09021-y"><i>Nature</i> 643:539&ndash;550 (2025)</a>. Accepted manuscript free at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12449813/">PMC</a>.</dd>
+      <dt>Code</dt>
+      <dd><a href="https://github.com/RachelSilverstein/PAMmla">RachelSilverstein/PAMmla</a></dd>
+      <dt>Citation</dt>
+      <dd>Silverstein RA, Kim N*, Kroell AS*, Walton RT, Delano J, et al. Custom CRISPR&ndash;Cas9 PAM variants via scalable engineering and machine learning. <i>Nature</i> 643:539&ndash;550, 2025.</dd>
+    </dl>
+
+  </main>
+
+  <!-- site-footer: keep identical on every page -->
+  <footer class="site-footer meta">
+    <span>Justin Delano, Boston, Massachusetts</span>
+    <span>Updated December 2026</span>
+  </footer>
+  <!-- /site-footer -->
+
+</div>
+</body>
+</html>
