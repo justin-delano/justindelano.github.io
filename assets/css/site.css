@@ -151,6 +151,13 @@ code {
   color: var(--ink-soft);
 }
 
+/* Greek and other symbols: Garamond's rho is the variant glyph, so borrow
+   the sans face for single symbols set in running text. */
+.sym {
+  font-family: var(--sans);
+  font-size: 0.94em;
+}
+
 .skip {
   position: absolute;
   left: -100vw;
