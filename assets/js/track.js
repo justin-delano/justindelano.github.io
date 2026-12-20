@@ -77,22 +77,6 @@
           title: "Talk at NECB, October 2026" },
       ]],
     },
-    {
-      name: "Software",
-      cls: "t-software",
-      rows: [
-        [
-          { kind: "block", start: 2024.45, end: 2025.49, label: "jdgenometracks",
-            href: "/#jdgenometracks", title: "jdgenometracks, a Python package for plotting genomic data" },
-          { kind: "block", start: 2026.7, end: null, label: "Greatbook",
-            href: "/#greatbook", title: "Greatbook, a gradebook for K-12 teachers, 2026 to present" },
-        ],
-        [
-          { kind: "block", start: 2025.5, end: null, label: "PlayniteAchievements",
-            href: "/#playnite-achievements", title: "PlayniteAchievements, 2025 to present" },
-        ],
-      ],
-    },
   ];
 
   const LEFT = 68;        // width of the column of track names
