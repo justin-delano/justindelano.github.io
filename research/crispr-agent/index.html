@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRISPR-Agent &ndash; Justin Delano</title>
+  <meta name="description" content="CRISPR-Agent: agent-based design of therapeutic CRISPR editing strategies for disease-associated genetic variants.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://justindelano.com/research/crispr-agent/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/SourceSerif4-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- site-header: keep identical on every page; only aria-current moves -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="/">Justin Delano</a>
+    <nav aria-label="Site">
+      <a href="/research/" aria-current="true">Research</a>
+      <a href="/software/">Software</a>
+      <a href="/files/pdf/JustinDelanoCV.pdf">CV</a>
+    </nav>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+
+    <div class="page-head">
+      <p class="crumb"><a href="/research/">Research</a></p>
+      <h1>CRISPR-Agent</h1>
+      <p class="statement">Agent-based design of therapeutic CRISPR editing strategies for disease-associated genetic variants.</p>
+      <p class="meta">Co-lead. In progress; nothing is published yet, so this page describes the system rather than its results.</p>
+    </div>
+
+    <div class="prose">
+      <p>Deciding how to correct a disease-associated variant means choosing among editing modalities, each with its own constraints. A nuclease, a base editor, a prime editor, and an epigenome editor place different demands on the sequence around the target, and the guide designs that satisfy one are often invalid for another. Working through those constraints by hand is slow, and the reasoning rarely survives in a form anyone else can check.</p>
+      <p>CRISPR-Agent encodes that domain knowledge as validated schemas and tools an agent can call, covering six editing modalities including nuclease, base, prime, and epigenome editing. Because each tool validates its own inputs and outputs, a proposed strategy either satisfies the constraints of its modality or is rejected, rather than being produced as plausible-looking text.</p>
+      <p>I architected the backend and built the interface over it. The interface traces every tool call and decision, so each recommended strategy can be followed back to the evidence behind it, at whatever level of detail a given user wants. A bench scientist can read the recommendation; someone who needs to check the reasoning can open the trace.</p>
+    </div>
+
+    <dl class="facts">
+      <dt>Role</dt>
+      <dd>Co-lead. Backend architecture and the interface.</dd>
+      <dt>Covers</dt>
+      <dd>Nuclease, base, prime, and epigenome editing, among six modalities</dd>
+      <dt>Status</dt>
+      <dd>In progress</dd>
+    </dl>
+
+  </main>
+
+  <!-- site-footer: keep identical on every page -->
+  <footer class="site-footer meta">
+    <span>Justin Delano, Boston, Massachusetts</span>
+    <span>Updated December 2026</span>
+  </footer>
+  <!-- /site-footer -->
+
+</div>
+</body>
+</html>
