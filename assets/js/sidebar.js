@@ -1,4 +1,4 @@
-// Marks the sidebar link for whichever section is currently in view.
+// Marks the sidebar link for whichever section the reader is in.
 // Without this the links still work; they just never highlight.
 
 (function () {
@@ -7,37 +7,53 @@
   const links = Array.prototype.slice.call(
     document.querySelectorAll('.sidebar nav a[href^="#"]')
   );
-  if (!links.length || !("IntersectionObserver" in window)) return;
+  if (!links.length) return;
 
-  const byId = new Map();
-  const sections = [];
+  const items = [];
   links.forEach(function (a) {
     const el = document.getElementById(a.getAttribute("href").slice(1));
-    if (el) { byId.set(el, a); sections.push(el); }
+    if (el) items.push({ a: a, el: el });
   });
-  if (!sections.length) return;
+  if (!items.length) return;
 
-  const visible = new Set();
+  let current = null;
+  let queued = false;
 
-  function mark() {
-    // The topmost visible section wins; if none is visible, keep the last one.
+  // The section filling most of the viewport is the current one. Ties go to
+  // the later section, so the last one still wins at the foot of the page.
+  function pick() {
+    // A short last section can never fill the viewport, so once the page
+    // cannot scroll further it is the current one.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      return items[items.length - 1];
+    }
+    const vh = window.innerHeight;
     let best = null;
-    sections.forEach(function (el) {
-      if (visible.has(el) && best === null) best = el;
-    });
-    if (!best) return;
-    links.forEach(function (a) { a.removeAttribute("aria-current"); });
-    const a = byId.get(best);
-    if (a) a.setAttribute("aria-current", "true");
+    let bestArea = 0;
+    for (let i = 0; i < items.length; i++) {
+      const r = items[i].el.getBoundingClientRect();
+      const area = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (area >= bestArea) { bestArea = area; best = items[i]; }
+    }
+    return bestArea > 0 ? best : null;
   }
 
-  const io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) visible.add(e.target);
-      else visible.delete(e.target);
-    });
-    mark();
-  }, { rootMargin: "-10% 0px -70% 0px", threshold: 0 });
+  function update() {
+    queued = false;
+    const next = pick();
+    if (next === current) return;
+    if (current) current.a.removeAttribute("aria-current");
+    if (next) next.a.setAttribute("aria-current", "true");
+    current = next;
+  }
 
-  sections.forEach(function (el) { io.observe(el); });
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
 })();
