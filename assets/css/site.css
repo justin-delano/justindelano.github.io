@@ -5,17 +5,17 @@
 /* ---------- Fonts (self-hosted, SIL OFL; licences in /assets/fonts) ---------- */
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("/assets/fonts/SourceSerif4-Roman.woff2") format("woff2");
-  font-weight: 200 900;
+  font-family: "EB Garamond";
+  src: url("/assets/fonts/EBGaramond-Roman.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("/assets/fonts/SourceSerif4-Italic.woff2") format("woff2");
-  font-weight: 200 900;
+  font-family: "EB Garamond";
+  src: url("/assets/fonts/EBGaramond-Italic.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: italic;
   font-display: swap;
 }
@@ -46,16 +46,23 @@
   --base-g: #b8700d;     /* talks */
   --base-t: #c23a33;     /* papers */
 
-  --serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  /* Garamond sits small on the body and runs light, so the base size is
+     larger than it would be for a screen-first serif, and headings take a
+     heavier weight than usual. */
+  --serif: "EB Garamond", "Garamond", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
 
   --page: 62rem;         /* outer frame */
-  --measure: 34em;       /* text column, about 68 characters */
+  --measure: 33em;       /* text column, about 68 characters */
   --gutter: 10.5rem;     /* column that holds section headings */
 }
 
 @media (prefers-color-scheme: dark) {
+  body {
+    font-weight: 430;
+  }
+
   :root {
     --paper: #15171a;
     --ink: #e7e4de;
@@ -89,7 +96,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.1875rem/1.55 var(--serif);
+  font: 400 1.3125rem/1.52 var(--serif);
   font-optical-sizing: auto;
   font-kerning: normal;
 }
@@ -97,7 +104,7 @@ body {
 h1,
 h2,
 h3 {
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.15;
   margin: 0;
   text-wrap: balance;
@@ -227,7 +234,7 @@ code {
 }
 
 .intro-text p:first-of-type {
-  font-size: 1.32rem;
+  font-size: 1.45rem;
   line-height: 1.42;
 }
 
@@ -248,7 +255,7 @@ code {
 
   .intro-text p:first-of-type,
   .page-head .statement {
-    font-size: 1.2rem;
+    font-size: 1.28rem;
   }
 
   .portrait {
@@ -313,7 +320,7 @@ code {
 }
 
 .rows h3 {
-  font-size: 1.1875rem;
+  font-size: 1.3125rem;
   line-height: 1.35;
 }
 
@@ -330,7 +337,7 @@ code {
 .rows p {
   grid-column: 1;
   margin: 0.2rem 0 0;
-  font-size: 1.06rem;
+  font-size: 1.1875rem;
   line-height: 1.45;
 }
 
@@ -374,7 +381,7 @@ code {
   display: grid;
   grid-template-columns: 3.25rem minmax(0, 1fr);
   padding-block: 0.55rem;
-  font-size: 1.06rem;
+  font-size: 1.1875rem;
   line-height: 1.45;
 }
 
@@ -441,7 +448,7 @@ code {
 }
 
 .page-head .statement {
-  font-size: 1.32rem;
+  font-size: 1.45rem;
   line-height: 1.42;
   margin-top: 1.1rem;
 }
@@ -484,7 +491,7 @@ code {
 }
 
 .prose h2 {
-  font-size: 1.32rem;
+  font-size: 1.45rem;
   margin: 2rem 0 0.6rem;
 }
 
@@ -529,7 +536,7 @@ code {
   max-width: 41rem;
   padding-block: 1rem;
   border-block: 1px solid var(--rule);
-  font-size: 1.06rem;
+  font-size: 1.1875rem;
   line-height: 1.45;
 }
 
@@ -749,7 +756,7 @@ code {
   }
 
   body {
-    font-size: 10.5pt;
+    font-size: 11pt;
   }
 
   .site-header nav,
