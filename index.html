@@ -1,37 +1,232 @@
----
-title: "Justin Delano"
-layout: splash
-masthead: false
-footer: true
-header:
-  overlay_color: "#000"
-  overlay_filter: "0.60"
-  overlay_image: /assets/images/DNABanner.png
-  teaser: /assets/images/SingleDNA.png
-  og_image: /assets/images/SingleDNA.png
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Justin Delano</title>
+  <meta name="description" content="Justin Delano is a computational biologist and PhD candidate at Harvard who builds genomics assays, statistical models, and open-source software.">
+  <meta property="og:title" content="Justin Delano">
+  <meta property="og:description" content="Computational biologist and PhD candidate at Harvard. Genomics assays, statistical models, and open-source software.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justindelano.com/">
+  <meta property="og:image" content="https://justindelano.com/assets/images/Color_Profile.jpg">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://justindelano.com/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/SourceSerif4-Roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/track.js" defer></script>
+  <script src="/assets/js/github-stats.js" defer></script>
+</head>
+<body>
+<div class="page">
 
-excerpt: "First Year Ph.D. student studying Bioinformatics and Integrative Genomics at Harvard Medical School"
+  <!-- site-header: keep identical on every page; only aria-current moves -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="/" aria-current="page">Justin Delano</a>
+    <nav aria-label="Site">
+      <a href="/research/">Research</a>
+      <a href="/software/">Software</a>
+      <a href="/files/pdf/JustinDelanoCV.pdf">CV</a>
+    </nav>
+  </header>
+  <!-- /site-header -->
 
-feature_row:
-  - image_path: assets/images/White_Profile.png
-    alt: "About"
-    title: ""
-    url: "about"
-    btn_label: "About Me"
-    btn_class: "btn--primary"
+  <main id="main">
 
-  - image_path: /assets/images/LaptopIcon.jpg
-    alt: "Projects"
-    title: ""
-    url: "projects"
-    btn_label: "My Projects"
-    btn_class: "btn--primary"
+    <div class="intro">
+      <div class="intro-text">
+        <h1>Jus<span class="edit"><span class="edit-to">t</span></span>in Delano</h1>
+        <p>I&rsquo;m a computational biologist finishing a PhD in biomedical informatics at Harvard, in <a href="https://main.pinellolab.partners.org/">Luca Pinello&rsquo;s lab</a> at Massachusetts General Hospital and the Broad Institute. I help design high-throughput genomics assays, and I build the statistical models and software that turn their sequencing reads into estimates of what genetic variants do.</p>
+        <p>Most of that work measures variant effects at scale: on chromatin accessibility with <a href="/research/varaccess/">varACCESS</a>, on protein&ndash;protein interactions with <a href="/research/ppi-recorder/">PPI Recorder</a>, and on enhancer activity with <a href="/research/crispr-clear/">CRISPR-CLEAR</a>. Where I can, I release the analysis code and an interface for exploring the results alongside the paper.</p>
+        <p>Before Harvard I studied mathematics at Northeastern, where I worked with <a href="https://www.ccs.neu.edu/home/radivojac/">Predrag Radivojac</a>, and modeled drug binding kinetics with <a href="https://i3.mgh.harvard.edu/faculty/dubach-matt/">Matt Dubach</a> at MGH. Outside the lab I maintain <a href="/software/playnite-achievements/">PlayniteAchievements</a>, an achievement tracker for the Playnite game library, and build <a href="/software/greatbook/">Greatbook</a>, a gradebook for K&ndash;12 teachers.</p>
+      </div>
+      <img class="portrait" src="/assets/images/Color_Profile.jpg" alt="Justin Delano" width="1833" height="1721">
+    </div>
 
-  - image_path: /assets/images/PaperIcon.jpg
-    alt: "Publications"
-    title: ""
-    url: "publications"
-    btn_label: "My Publications"
-    btn_class: "btn--primary"
----
-{% include feature_row %}
+    <figure class="track" id="track" hidden>
+      <div class="track-scroll"></div>
+      <figcaption class="track-readout meta">2018 to now, drawn the way a genome browser draws a locus. Each mark links to its entry.</figcaption>
+    </figure>
+
+    <section class="section" id="research">
+      <h2>Research</h2>
+      <div class="section-body">
+        <ul class="rows">
+          <li>
+            <h3><a href="/research/ppi-recorder/">PPI Recorder</a></h3>
+            <span class="meta">First author, under review</span>
+            <p>High-throughput profiling of protein&ndash;protein interactions across coding variants, drug treatments, and mammalian cell types.</p>
+          </li>
+          <li>
+            <h3><a href="/research/varaccess/">varACCESS</a></h3>
+            <span class="meta">First author, bioRxiv 2026</span>
+            <p>A massively parallel reporter assay for chromatin accessibility that tests thousands of DNA sequences and variants in human cells.</p>
+          </li>
+          <li>
+            <h3><a href="/research/crispr-agent/">CRISPR-Agent</a></h3>
+            <span class="meta">Co-lead</span>
+            <p>Agent-based design of therapeutic CRISPR editing strategies for disease-associated genetic variants.</p>
+          </li>
+        </ul>
+        <p class="more">Also on the <a href="/research/">research page</a>: <a href="/research/crispr-clear/">CRISPR-CLEAR</a>, <a href="/research/pammla/">PAMmla</a>, and <a href="/research/parp-trapping/">PARP trapping kinetics</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="software">
+      <h2>Software</h2>
+      <div class="section-body">
+        <ul class="rows">
+          <li>
+            <h3><a href="/software/playnite-achievements/">PlayniteAchievements</a></h3>
+            <span class="meta"><span data-gh="stars" data-repo="justin-delano/PlayniteAchievements">120</span> stars, <span data-gh="downloads" data-repo="justin-delano/PlayniteAchievements">120,000+</span> downloads</span>
+            <p>An achievement extension for the Playnite game library manager that gathers data from more than 15 storefronts and services into one searchable library.</p>
+          </li>
+          <li>
+            <h3><a href="/software/greatbook/">Greatbook</a></h3>
+            <span class="meta">React, TypeScript, Tauri</span>
+            <p>A gradebook built with K&ndash;12 teachers, covering standards-based grading, benchmark assessments, behavior tracking, and family contact logs.</p>
+          </li>
+        </ul>
+        <p class="more">Also on the <a href="/software/">software page</a>: <a href="/software/jdgenometracks/">jdgenometracks</a>, a Python package for plotting genomic tracks.</p>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <h2>Publications</h2>
+      <div class="section-body">
+        <ol class="pubs">
+          <li id="pub-ppi-recorder-2026">
+            <span class="year">2026</span>
+            <div>
+              <span class="title">PPI Recorder: high-throughput recording of protein-protein interactions through proximity-dependent RNA editing</span>
+              <span class="authors"><span class="me">Delano J</span>*, Cann P*, Rey NA*, Yu T, Long M, Vidhun T, Zhao J, Cassa CA, Pinello L, Sherwood RI.</span>
+              <span class="venue">Under review.</span>
+              <span class="note meta"><a href="/research/ppi-recorder/">Project page</a></span>
+            </div>
+          </li>
+          <li id="pub-varaccess-2026">
+            <span class="year">2026</span>
+            <div>
+              <span class="title">Pooled measurement of genetic variant effects on chromatin accessibility through deaminase recording with varACCESS</span>
+              <span class="authors"><span class="me">Delano J</span>, Rosin J, Gibbs E, Jalbert-Ross J, Yu T, Zhao J, Lettre G, Pinello L, Sherwood RI.</span>
+              <span class="venue"><i>bioRxiv</i> preprint.</span>
+              <span class="note meta"><a href="/research/varaccess/">Project page</a></span>
+            </div>
+          </li>
+          <li id="pub-becerra-2026">
+            <span class="year">2026</span>
+            <div>
+              <span class="title">Nucleotide-resolution mapping of regulatory elements via allelic readout of tiled base editing</span>
+              <span class="authors">Becerra B*, Wittibschlager S*, Patel ZM*, Kutschat AP&dagger;, <span class="me">Delano J</span>&dagger;, et al.</span>
+              <span class="venue"><i>Nature Communications</i>.</span>
+              <span class="note meta"><a href="/research/crispr-clear/">Project page</a></span>
+            </div>
+          </li>
+          <li id="pub-silverstein-2025">
+            <span class="year">2025</span>
+            <div>
+              <span class="title">Custom CRISPR&ndash;Cas9 PAM variants via scalable engineering and machine learning</span>
+              <span class="authors">Silverstein RA, Kim N&dagger;, Kroell AS&dagger;, Walton RT, <span class="me">Delano J</span>, et al.</span>
+              <span class="venue"><i>Nature</i>.</span>
+              <span class="note meta"><a href="/research/pammla/">Project page</a></span>
+            </div>
+          </li>
+          <li id="pub-gopal-2024">
+            <span class="year">2024</span>
+            <div>
+              <span class="title">PARP trapping is governed by the PARP inhibitor dissociation rate constant</span>
+              <span class="authors">Gopal AA*, Fernandez B*, <span class="me">Delano J</span>*, Weissleder R, Dubach JM.</span>
+              <span class="venue"><i>Cell Chemical Biology</i>.</span>
+              <span class="note meta"><a href="/research/parp-trapping/">Project page</a></span>
+            </div>
+          </li>
+          <li id="pub-naidu-2020">
+            <span class="year">2020</span>
+            <div>
+              <span class="title">An examination of citation-based impact of the computational biology conferences</span>
+              <span class="authors">Naidu JS, <span class="me">Delano JD</span>, Mathews S, Radivojac P.</span>
+              <span class="venue"><i>Bioinformatics</i> 36(9):2958&ndash;2962.</span>
+            </div>
+          </li>
+          <li id="pub-jain-2020">
+            <span class="year">2020</span>
+            <div>
+              <span class="title">Class prior estimation with biased positives and unlabeled examples</span>
+              <span class="authors">Jain S, <span class="me">Delano J</span>, Sharma H, Radivojac P.</span>
+              <span class="venue"><i>Proceedings of the AAAI Conference on Artificial Intelligence</i> 34(04):4255&ndash;4263.</span>
+            </div>
+          </li>
+        </ol>
+        <p class="more meta">* and &dagger; mark equal contribution.</p>
+      </div>
+    </section>
+
+    <section class="section" id="talks">
+      <h2>Talks</h2>
+      <div class="section-body">
+        <ul class="rows">
+          <li id="talk-necb-2026">
+            <h3>New England Computational Biology Symposium</h3>
+            <span class="meta">October 2026</span>
+            <p>A massively parallel system to decode genetic variant impacts on protein interactions.</p>
+          </li>
+          <li id="talk-ismb-2026">
+            <h3>Intelligent Systems for Molecular Biology (ISMB), Variant Interpretation track</h3>
+            <span class="meta">July 2026</span>
+            <p>A massively parallel system to decode genetic variant impacts on protein interactions.</p>
+            <p class="meta">First place, best oral presentation.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <div class="section-body">
+        <ul class="rows">
+          <li>
+            <h3>PhD, Biomedical Informatics</h3>
+            <span class="meta">Expected May 2027</span>
+            <p>Harvard University. Advisor: Luca Pinello.</p>
+          </li>
+          <li>
+            <h3>MS, Applied Mathematics</h3>
+            <span class="meta">2021</span>
+            <p>Northeastern University.</p>
+          </li>
+          <li>
+            <h3>BS, Mathematics</h3>
+            <span class="meta">2020</span>
+            <p>Northeastern University, summa cum laude.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <div class="section-body">
+        <ul class="plain">
+          <li><a href="mailto:jdelano@g.harvard.edu">jdelano@g.harvard.edu</a></li>
+          <li><a href="https://github.com/justin-delano">github.com/justin-delano</a></li>
+          <li><a href="https://www.linkedin.com/in/justin-delano">linkedin.com/in/justin-delano</a></li>
+          <li><a href="/files/pdf/JustinDelanoCV.pdf">CV (PDF)</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- site-footer: keep identical on every page -->
+  <footer class="site-footer meta">
+    <span>Justin Delano, Boston, Massachusetts</span>
+    <span>Updated December 2026</span>
+  </footer>
+  <!-- /site-footer -->
+
+</div>
+</body>
+</html>
