@@ -32,14 +32,14 @@
     <div class="page-head">
       <p class="crumb"><a href="/research/">Research</a></p>
       <h1>PAMmla</h1>
-      <p class="statement">A machine learning model that predicts which DNA motifs a Cas9 variant will recognize, across 64 million possible variants, with a web interface for designing an enzyme to fit a target.</p>
+      <p class="statement">A model that predicts which DNA motif a Cas9 variant will recognize, over 64 million variants, with a web interface for picking one.</p>
       <p class="meta">Co-author; I built the web interface. <a href="https://doi.org/10.1038/s41586-025-09021-y"><i>Nature</i></a>, 2025.</p>
     </div>
 
     <div class="prose">
-      <p>Cas9 can only cut next to a short motif called a PAM, which limits where in the genome it can be aimed. Engineered variants that accept many PAMs widen that range, but a promiscuous enzyme is also more likely to cut somewhere it should not. The useful enzyme is often the narrow one that recognizes exactly the motif at the intended target and little else.</p>
-      <p>The study built and characterized close to a thousand engineered SpCas9 variants, then trained a neural network, PAMmla, that maps a variant&rsquo;s amino acid sequence to its PAM preference. That model extends the measured set to predictions for 64 million possible variants, from which enzymes can be chosen that edit efficiently in human cells with fewer off-target effects than existing engineered variants. The paper demonstrates the approach by designing an enzyme that targets the <i>RHO</i> P23H allele while sparing the healthy copy.</p>
-      <p>With Rachel Silverstein and Luca Pinello I created the web interface for PAMmla, which is how most people reach the model: enter a target site and get the variants predicted to recognize it, or look up the predicted PAM profile of a variant you already have. More than 1,300 researchers have used it.</p>
+      <p>Cas9 only cuts next to a short motif, the PAM, which limits where you can aim it. Engineered variants that accept more PAMs widen the range, but a loose enzyme also cuts in more places you did not want. Often what you want is a fussy one that matches the motif at your target.</p>
+      <p>The study characterized close to a thousand engineered SpCas9 variants and trained a network, PAMmla, from amino acid sequence to PAM preference. That gives predictions for 64 million variants nobody has made. Enzymes picked out of it edit human cells efficiently with fewer off-targets than the existing engineered ones. The paper designs one that hits the <i>RHO</i> P23H allele and leaves the healthy copy alone.</p>
+      <p>I built the web interface with Rachel Silverstein and Luca Pinello. It is how most people get at the model: put in a target site and it returns the variants predicted to recognize it, or look up the PAM profile of a variant you already have. About 1,300 researchers have used it.</p>
     </div>
 
     <dl class="facts">

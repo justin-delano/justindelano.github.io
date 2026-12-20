@@ -32,15 +32,15 @@
     <div class="page-head">
       <p class="crumb"><a href="/research/">Research</a></p>
       <h1>PPI Recorder</h1>
-      <p class="statement">Recording protein&ndash;protein interactions through proximity-dependent RNA editing, so that thousands of protein pairs can be measured in one pooled experiment.</p>
+      <p class="statement">Thousands of protein pairs in one pooled experiment. Each interaction writes itself into RNA as a base edit.</p>
       <p class="meta">First author. Under review. The manuscript is not public yet, so this page covers the approach and leaves out the findings.</p>
     </div>
 
     <div class="prose">
-      <p>Whether two proteins interact, and whether a coding variant or a drug disrupts that interaction, is usually answered one pair at a time. That scale does not match the number of variants of uncertain significance that sequencing turns up, most of which have no measured functional consequence at all.</p>
-      <p>PPI Recorder makes the question a pooled one. When two tagged proteins come into proximity, the event is written into RNA as a base edit, so interactions leave a record that sequencing can read. Because the readout is sequence, many protein pairs can be assayed together, and the same library can be run across coding variants, drug treatments, and mammalian cell types.</p>
-      <p>Turning those reads into interaction estimates is the part I own. I wrote PyroPPI, a Bayesian modeling package built on NumPyro and JAX, which estimates interaction signal and variant effects from the pooled counts while keeping the uncertainty in each estimate explicit. Hierarchical structure lets pairs with few reads borrow strength from the rest of the experiment, and running on a GPU keeps whole-experiment fits to minutes rather than hours.</p>
-      <p>I will add results, the preprint, and a link to the code once the paper is public.</p>
+      <p>Protein interaction assays mostly test one pair at a time. Sequencing turns up coding variants far faster than that, and most of them have never been measured against anything.</p>
+      <p>PPI Recorder tags two proteins so that when they come close, the event is written into RNA as a base edit. The record is in the sequence, so a pool of pairs can be read out at once, and the same library runs across coding variants, drug treatments and cell types.</p>
+      <p>My part is the model. PyroPPI estimates interaction signal and variant effects from the pooled counts, in NumPyro and JAX. It is hierarchical, so a pair with few reads gets pulled toward the rest of the experiment instead of swinging on noise, and every estimate comes back with an interval on it. Fits run on a GPU.</p>
+      <p>Results, the preprint and the code go up when the paper does.</p>
     </div>
 
     <dl class="facts">

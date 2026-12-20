@@ -32,7 +32,7 @@
     <div class="page-head">
       <p class="crumb"><a href="/research/">Research</a></p>
       <h1>CRISPR-CLEAR</h1>
-      <p class="statement">Mapping a regulatory element down to single nucleotides by sequencing the edited alleles themselves, rather than the guide RNAs that made them.</p>
+      <p class="statement">Single-nucleotide resolution out of a tiling screen, by sequencing the edited alleles instead of the guide RNAs.</p>
       <p class="meta">Co-equal contributor. <a href="https://doi.org/10.1038/s41467-026-69918-8"><i>Nature Communications</i></a>, 2026.</p>
     </div>
 
@@ -42,10 +42,10 @@
     </figure>
 
     <div class="prose">
-      <p>A CRISPR tiling screen normally reports which guide RNA was present in a cell, not what that guide actually did to the DNA. Since one guide can produce several different edits, and sometimes none at all, the link between a perturbation and a phenotype is blurred over the whole window the guide can reach.</p>
-      <p>This work closes that gap by reading the alleles directly. After tiling a locus densely with base editors, the edited sequence at the endogenous site is sequenced in sorted cell populations, and a computational pipeline attributes the phenotype to individual nucleotides instead of to guides.</p>
-      <p>Applied to a candidate <i>CD19</i> enhancer in a leukemia model, the approach identified the specific bases that control CD19 expression and matched them to MYB, PAX5, and EBF1 binding motifs, which follow-up experiments confirmed. Editing the MYB and PAX5 motifs made cells resistant to killing by CD19 CAR-T cells, which shows that non-coding variants can drive escape from immunotherapy.</p>
-      <p>I led the benchmarking against CRISPR-SURF and built the comparative visualizations, aligning guide-level signal, enhancer hotspots, and single-nucleotide variant effects on CD19 expression in one view. Those plots were drawn with <a href="/software/jdgenometracks/">jdgenometracks</a>, a package I wrote and which the paper cites in its methods.</p>
+      <p>A tiling screen usually tells you which guide RNA a cell carried, not what that guide did to the DNA. One guide makes several different edits, or none, so the phenotype gets smeared across the whole window it can reach.</p>
+      <p>Here the alleles are read directly. Base editors tile the locus densely, the edited endogenous sequence comes out of sorted cells, and the pipeline assigns phenotype to single bases.</p>
+      <p>On a candidate <i>CD19</i> enhancer in a leukemia model it picked out the bases that control CD19 expression, landing on MYB, PAX5 and EBF1 motifs that follow-up experiments confirmed. Cells edited at the MYB and PAX5 motifs survived CD19 CAR-T killing. A non-coding variant is enough to escape the therapy.</p>
+      <p>I ran the benchmarking against CRISPR-SURF and made the comparison figures, which stack guide-level signal, enhancer hotspots and per-base effects on CD19 over the same coordinates. They were drawn with <a href="/software/jdgenometracks/">jdgenometracks</a>, which the methods cite.</p>
     </div>
 
     <dl class="facts">

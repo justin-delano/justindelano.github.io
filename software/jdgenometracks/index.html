@@ -37,8 +37,8 @@
     </div>
 
     <div class="prose">
-      <p>jdgenometracks describes each track once and draws it with either backend, so an interactive plot for exploring the data and a static figure for a paper come from the same definitions.</p>
-      <p>It reads BED and bedGraph files, draws them as points, lines, or boxes, and adds axis and spacer tracks. Tracks can be arranged in several columns to compare regions or samples side by side.</p>
+      <p>You describe each track once and draw it with either backend, so the interactive version and the figure that goes in the paper come from the same definitions.</p>
+      <p>It reads BED and bedGraph files and draws them as points, lines or boxes, with axis and spacer tracks to go around them. Tracks can be laid out in several columns to put regions or samples next to each other.</p>
 
 <pre><code>import jdgenometracks as jdg
 
@@ -64,7 +64,7 @@ tracks = [
 fig = jdg.PlotlyPlotter(tracks, total_height=800).plot_all_tracks()
 fig.show()</code></pre>
 
-      <p>The same list of tracks can be handed to <code>jdg.MPLPlotter</code> for a Matplotlib figure. The package is cited in the methods of the <a href="/research/crispr-clear/">CRISPR-CLEAR</a> paper, where it drew the screen plots.</p>
+      <p>The same list goes to <code>jdg.MPLPlotter</code> for a Matplotlib figure. It drew the screen plots in the <a href="/research/crispr-clear/">CRISPR-CLEAR</a> paper, which cites it in the methods.</p>
     </div>
 
     <dl class="facts">

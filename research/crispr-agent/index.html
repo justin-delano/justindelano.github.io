@@ -37,9 +37,9 @@
     </div>
 
     <div class="prose">
-      <p>Deciding how to correct a disease-associated variant means choosing among editing modalities, each with its own constraints. A nuclease, a base editor, a prime editor, and an epigenome editor place different demands on the sequence around the target, and the guide designs that satisfy one are often invalid for another. Working through those constraints by hand is slow, and the reasoning rarely survives in a form anyone else can check.</p>
-      <p>CRISPR-Agent encodes that domain knowledge as validated schemas and tools an agent can call, covering six editing modalities including nuclease, base, prime, and epigenome editing. Because each tool validates its own inputs and outputs, a proposed strategy either satisfies the constraints of its modality or is rejected; it cannot come back as plausible-looking text.</p>
-      <p>I architected the backend and built the interface over it. The interface traces every tool call and decision, so each recommended strategy can be followed back to the evidence behind it, at whatever level of detail a given user wants. A bench scientist can read the recommendation; someone who needs to check the reasoning can open the trace.</p>
+      <p>Correcting a disease-associated variant means picking an editing modality, and each one wants something different from the sequence around the target. A guide that suits a nuclease is often useless to a prime editor. Working through that by hand is slow, and the reasoning behind the choice usually ends up nowhere anyone can check it.</p>
+      <p>CRISPR-Agent puts that knowledge behind validated schemas and tools, over six modalities: nuclease, base, prime and epigenome editing among them. Each tool checks its own inputs and outputs, so a strategy that breaks the rules of its modality fails instead of coming back as confident-sounding text.</p>
+      <p>I built the backend and the interface on top of it. Every tool call and decision is traced, so you can follow a recommendation back to what produced it, as far down as you care to go.</p>
     </div>
 
     <dl class="facts">
