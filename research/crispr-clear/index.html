@@ -14,7 +14,6 @@
 </head>
 <body>
 <div class="page">
-
   <!-- site-header: keep identical on every page; only aria-current moves -->
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -26,28 +25,22 @@
     </nav>
   </header>
   <!-- /site-header -->
-
   <main id="main">
-
     <div class="page-head">
       <p class="crumb"><a href="/research/">Research</a></p>
       <h1>CRISPR-CLEAR</h1>
-      <p class="statement">Single-nucleotide resolution out of a tiling screen, by sequencing the edited alleles instead of the guide RNAs.</p>
+      <p class="statement">Nucleotide-resolution mapping of regulatory elements by sequencing the edited alleles from a tiled base editing screen.</p>
       <p class="meta">Co-equal contributor. <a href="https://doi.org/10.1038/s41467-026-69918-8"><i>Nature Communications</i></a>, 2026.</p>
     </div>
-
     <figure class="figure">
       <img src="/assets/images/crispr-clear-fig1.png" alt="Figure 1 of the paper: the CD19 enhancer locus with accessibility and conservation tracks, the two base editors used to tile it, flow cytometry of sorted cells, and a diagram of the two analysis pipelines." width="685" height="734">
       <figcaption class="meta">Figure 1 from Becerra, Wittibschlager, Patel, Kutschat, Delano et al., &ldquo;Nucleotide-resolution mapping of regulatory elements via allelic readout of tiled base editing,&rdquo; <i>Nature Communications</i> 17:3398 (2026). Reproduced unmodified under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption>
     </figure>
-
     <div class="prose">
-      <p>A tiling screen usually tells you which guide RNA a cell carried, not what that guide did to the DNA. One guide makes several different edits, or none, so the phenotype gets smeared across the whole window it can reach.</p>
-      <p>Here the alleles are read directly. Base editors tile the locus densely, the edited endogenous sequence comes out of sorted cells, and the pipeline assigns phenotype to single bases.</p>
-      <p>On a candidate <i>CD19</i> enhancer in a leukemia model it picked out the bases that control CD19 expression, landing on MYB, PAX5 and EBF1 motifs that follow-up experiments confirmed. Cells edited at the MYB and PAX5 motifs survived CD19 CAR-T killing. A non-coding variant is enough to escape the therapy.</p>
-      <p>I ran the benchmarking against CRISPR-SURF and made the comparison figures, which stack guide-level signal, enhancer hotspots and per-base effects on CD19 over the same coordinates. They were drawn with <a href="/software/jdgenometracks/">jdgenometracks</a>, which the methods cite.</p>
+      <p>Base editor tiling screens are normally read out by sequencing guide RNAs. A guide produces a distribution of edits, so phenotype is attributed to its whole target window rather than to specific bases. CRISPR-CLEAR sequences the edited alleles at the endogenous locus instead, and attributes phenotype to individual nucleotides.</p>
+      <p>Applied to a <i>CD19</i> enhancer in a leukemia model, it resolved the bases controlling CD19 expression to MYB, PAX5, and EBF1 motifs, confirmed by follow-up editing. Disrupting the MYB and PAX5 motifs conferred resistance to CD19 CAR-T killing.</p>
+      <p>I led benchmarking against CRISPR-SURF and built the comparative visualizations, aligning guide-level enrichment, enhancer hotspots, and per-nucleotide variant effects on CD19 expression. The figures were produced with <a href="/software/jdgenometracks/">jdgenometracks</a>, cited in the methods.</p>
     </div>
-
     <dl class="facts">
       <dt>Role</dt>
       <dd>Co-equal contributor. Benchmarking and comparative visualization.</dd>
@@ -62,16 +55,13 @@
       <dt>Citation</dt>
       <dd>Becerra B*, Wittibschlager S*, Patel ZM*, Kutschat AP&dagger;, Delano J&dagger;, et al. Nucleotide-resolution mapping of regulatory elements via allelic readout of tiled base editing. <i>Nature Communications</i> 17:3398, 2026.</dd>
     </dl>
-
   </main>
-
   <!-- site-footer: keep identical on every page -->
   <footer class="site-footer meta">
     <span>Justin Delano, Boston, Massachusetts</span>
     <span>Updated December 2026</span>
   </footer>
   <!-- /site-footer -->
-
 </div>
 </body>
 </html>

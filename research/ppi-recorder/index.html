@@ -14,7 +14,6 @@
 </head>
 <body>
 <div class="page">
-
   <!-- site-header: keep identical on every page; only aria-current moves -->
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -26,23 +25,18 @@
     </nav>
   </header>
   <!-- /site-header -->
-
   <main id="main">
-
     <div class="page-head">
       <p class="crumb"><a href="/research/">Research</a></p>
       <h1>PPI Recorder</h1>
-      <p class="statement">Thousands of protein pairs in one pooled experiment. Each interaction writes itself into RNA as a base edit.</p>
+      <p class="statement">Pooled measurement of protein&ndash;protein interactions through proximity-dependent RNA editing.</p>
       <p class="meta">First author. Under review. The manuscript is not public yet, so this page covers the approach and leaves out the findings.</p>
     </div>
-
     <div class="prose">
-      <p>Protein interaction assays mostly test one pair at a time. Sequencing turns up coding variants far faster than that, and most of them have never been measured against anything.</p>
-      <p>PPI Recorder tags two proteins so that when they come close, the event is written into RNA as a base edit. The record is in the sequence, so a pool of pairs can be read out at once, and the same library runs across coding variants, drug treatments and cell types.</p>
-      <p>My part is the model. PyroPPI estimates interaction signal and variant effects from the pooled counts, in NumPyro and JAX. It is hierarchical, so a pair with few reads gets pulled toward the rest of the experiment instead of swinging on noise, and every estimate comes back with an interval on it. Fits run on a GPU.</p>
-      <p>Results, the preprint and the code go up when the paper does.</p>
+      <p>PPI Recorder measures protein&ndash;protein interactions in pooled format. Two proteins are tagged such that proximity drives base editing of a reporter transcript, recording the interaction as sequence. One experiment covers many protein pairs across coding variants, drug treatments, and mammalian cell types.</p>
+      <p>I developed PyroPPI, a Bayesian modeling package in NumPyro and JAX that estimates interaction signal and variant effects from the pooled counts. The model is hierarchical, so pairs with low coverage are shrunk toward the population, and each estimate carries a posterior interval. Fits run on a single GPU.</p>
+      <p>Results, the preprint, and the code will be posted when the manuscript is public.</p>
     </div>
-
     <dl class="facts">
       <dt>Role</dt>
       <dd>First author. Assay development and the statistical model.</dd>
@@ -53,16 +47,13 @@
       <dt>Talks</dt>
       <dd><a href="/#talk-ismb-2026">ISMB 2026</a> and <a href="/#talk-necb-2026">NECB 2026</a></dd>
     </dl>
-
   </main>
-
   <!-- site-footer: keep identical on every page -->
   <footer class="site-footer meta">
     <span>Justin Delano, Boston, Massachusetts</span>
     <span>Updated December 2026</span>
   </footer>
   <!-- /site-footer -->
-
 </div>
 </body>
 </html>

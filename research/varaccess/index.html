@@ -14,7 +14,6 @@
 </head>
 <body>
 <div class="page">
-
   <!-- site-header: keep identical on every page; only aria-current moves -->
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -26,28 +25,22 @@
     </nav>
   </header>
   <!-- /site-header -->
-
   <main id="main">
-
     <div class="page-head">
       <p class="crumb"><a href="/research/">Research</a></p>
       <h1>varACCESS</h1>
-      <p class="statement">A pooled assay for what genetic variants do to chromatin accessibility, read out as deaminase edits in the DNA.</p>
+      <p class="statement">Pooled measurement of variant effects on chromatin accessibility, recorded as deaminase edits at the native locus.</p>
       <p class="meta">First author. <a href="https://doi.org/10.64898/2026.12.07.772032">bioRxiv preprint</a>, December 2026. Under review.</p>
     </div>
-
     <figure class="figure">
       <img src="/assets/images/varaccess-fig1.webp" alt="Figure 1 of the preprint: a barcoded sequence library is integrated by lentivirus, DddA edits cytosines at a rate that depends on accessibility, the edits are sequenced, and four panels show replicate agreement, editing by sequence class, the effect of random substitutions, and agreement with HepG2 ATAC-seq." width="1280" height="612">
-      <figcaption class="meta">Figure 1 of the preprint. Panel a is the assay; b to e are replicate agreement, editing by sequence class, the effect of random substitutions on promoter editing, and agreement with HepG2 ATAC-seq.</figcaption>
+      <figcaption class="meta">Figure 1 from the preprint: assay schematic (a), replicate correlation (b), editing by sequence class (c), effect of random substitutions on promoter editing (d), and correlation with HepG2 ATAC-seq (e).</figcaption>
     </figure>
-
     <div class="prose">
-      <p>GWAS hits mostly land outside genes. The usual reading is that they shift how open the surrounding chromatin is, which is testable, but not one variant at a time at the rate the hits pile up.</p>
-      <p>varACCESS writes accessibility into the DNA. A designed library goes into the genome by lentivirus, and DddA edits cytosines inside each sequence at a rate that follows how open it is. The edits and the barcode sit on the same molecule, so one sequencing run covers the whole library.</p>
-      <p>In HepG2 cells that was 7,499 sequences, 3,413 variant pairs, 2,041 loci. The scores tracked ATAC-seq accessibility at the same sites. They agreed with the published direction of effect for 86% of liver caQTLs, and matched a saturation mutagenesis of the <i>LDLR</i> promoter at <span class="sym">&rho;</span> = 0.84.</p>
-      <p>I designed the library and optimized it, and wrote the pipeline that scores the reads, tests them and measures the assay against the alternatives.</p>
+      <p>varACCESS measures chromatin accessibility for thousands of designed sequences in one pooled experiment. A barcoded library is integrated by lentivirus, and DddA deaminates cytosines within each sequence at a rate proportional to its accessibility. Edits and barcode are sequenced from the same molecule.</p>
+      <p>In HepG2 cells we assayed 7,499 sequences covering 3,413 variant pairs at 2,041 loci. varACCESS editing correlated with ATAC-seq at the same sites, recovered the reported direction of effect for 86% of liver caQTLs, and matched saturation mutagenesis of the <i>LDLR</i> promoter (<span class="sym">&rho;</span> = 0.84).</p>
+      <p>I designed and optimized the library, and wrote the analysis pipeline: accessibility scoring, statistical testing, and benchmarking against existing assays.</p>
     </div>
-
     <dl class="facts">
       <dt>Role</dt>
       <dd>First author. Library design, analysis pipeline, and benchmarking.</dd>
@@ -60,16 +53,13 @@
       <dt>Citation</dt>
       <dd>Delano J, Rosin J, Gibbs E, Jalbert-Ross J, Yu T, Zhao J, Lettre G, Pinello L, Sherwood RI. Pooled measurement of genetic variant effects on chromatin accessibility through deaminase recording with varACCESS. <i>bioRxiv</i>, 2026.</dd>
     </dl>
-
   </main>
-
   <!-- site-footer: keep identical on every page -->
   <footer class="site-footer meta">
     <span>Justin Delano, Boston, Massachusetts</span>
     <span>Updated December 2026</span>
   </footer>
   <!-- /site-footer -->
-
 </div>
 </body>
 </html>
