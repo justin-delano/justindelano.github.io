@@ -1,6 +1,6 @@
 /* justindelano.com
    Order: fonts, tokens, base, page frame, intro, sections, rows,
-   publications, project pages, track, base edit, motion, print. */
+   publications, project pages, base edit, motion, print. */
 
 /* ---------- Fonts (self-hosted, SIL OFL; licences in /assets/fonts) ---------- */
 
@@ -71,9 +71,7 @@
     --wash: #1d2024;
     --link: #8db3ff;
 
-    --base-a: #5fbd7e;
     --base-c: #7ca6ff;
-    --base-g: #e0a544;
     --base-t: #f07f75;
   }
 }
@@ -556,140 +554,6 @@ code {
   margin: 0;
 }
 
-/* ---------- Timeline track ---------- */
-
-.track {
-  margin: 0 0 1.5rem;
-}
-
-.track-scroll {
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.track svg {
-  display: block;
-  font-family: var(--sans);
-}
-
-.track-readout {
-  margin-top: 0.5rem;
-  min-height: 1.3em;
-}
-
-.t-axis,
-.t-tick {
-  stroke: var(--ink-soft);
-  stroke-width: 1;
-}
-
-.t-tick-minor {
-  stroke: var(--rule);
-  stroke-width: 1;
-}
-
-.t-year,
-.t-name {
-  fill: var(--ink-soft);
-  font-size: 11px;
-}
-
-.t-year {
-  font-variant-numeric: tabular-nums;
-}
-
-.t-label {
-  fill: var(--ink);
-  font-size: 11px;
-}
-
-.t-today {
-  stroke: var(--ink-soft);
-  stroke-width: 1;
-  stroke-dasharray: 2 3;
-}
-
-.t-intron {
-  stroke: currentColor;
-  stroke-width: 1;
-  fill: none;
-}
-
-.t-exon {
-  fill: currentColor;
-}
-
-.t-exon-open {
-  fill: var(--paper);
-  stroke: currentColor;
-  stroke-width: 1;
-  stroke-dasharray: 3 2;
-}
-
-.t-stem {
-  stroke: currentColor;
-  stroke-width: 1;
-}
-
-.t-head {
-  fill: currentColor;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
-
-.t-head-open {
-  fill: var(--paper);
-}
-
-.t-hit {
-  fill: transparent;
-  stroke: none;
-}
-
-.t-training { color: var(--base-a); }
-.t-labs     { color: var(--base-c); }
-.t-papers   { color: var(--base-t); }
-.t-talks    { color: var(--base-g); }
-.t-software { color: var(--ink); }
-
-.track a {
-  color: inherit;
-  text-decoration: none;
-  outline-offset: 2px;
-}
-
-.track a .t-mark {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  transition: transform 150ms ease-out;
-}
-
-.track a:hover .t-mark,
-.track a:focus-visible .t-mark {
-  transform: scale(1.25);
-}
-
-.track a:hover .t-label,
-.track a:focus-visible .t-label {
-  text-decoration: underline;
-}
-
-.t-cover {
-  fill: var(--paper);
-  transform-box: fill-box;
-  transform-origin: right center;
-  transform: scaleX(0);
-}
-
-.track.is-drawing .t-cover {
-  animation: track-reveal 450ms cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-
-@keyframes track-reveal {
-  from { transform: scaleX(1); }
-  to   { transform: scaleX(0); }
-}
-
 /* ---------- Base edit on the name: a C-to-T conversion, once on load ---------- */
 
 .edit {
@@ -767,7 +631,6 @@ code {
   }
 
   .site-header nav,
-  .track,
   .skip,
   .more {
     display: none;

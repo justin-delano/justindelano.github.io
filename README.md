@@ -19,7 +19,6 @@ index.html                  landing page
 research/<slug>/index.html  one page per research project
 software/<slug>/index.html  one page per software project
 assets/css/site.css         every style, tokens at the top
-assets/js/track.js          the timeline on the landing page
 assets/js/github-stats.js   live star and download counts
 assets/fonts/               EB Garamond and IBM Plex Sans, SIL OFL
 files/pdf/                  CV
@@ -31,11 +30,10 @@ When one changes, change it in every page.
 
 ## Adding things
 
-A paper: add an `<li>` to the `.pubs` list in `index.html`, giving it an `id`,
-then add a `lollipop` entry to the `Papers` track in `assets/js/track.js` pointing at that `id`.
+A paper: add an `<li>` to the `.pubs` list in `index.html`, giving it an `id` so other pages can link to it.
 
 A project: copy the nearest existing page in `research/` or `software/`,
-add a row to that section's `index.html`, and add a `block` entry to the track if it has a span of its own.
+and add a row to that section's `index.html`.
 
 Colours, type, and spacing are CSS custom properties at the top of `assets/css/site.css`.
 Light and dark values are set there; the site follows the reader's system setting and has no theme switch.
