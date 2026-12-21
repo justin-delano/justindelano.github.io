@@ -793,20 +793,6 @@ code {
   scroll-padding-left: 68px;
   scrollbar-width: thin;
   scrollbar-color: var(--rule) transparent;
-  /* Fade the strip where it runs on past the view. The track names keep
-     their 67px column clear. */
-  --fade-left: 0px;
-  --fade-right: 0px;
-  -webkit-mask-image: linear-gradient(to right, #000 67px, transparent 67px, #000 calc(67px + var(--fade-left)), #000 calc(100% - var(--fade-right)), transparent 100%);
-  mask-image: linear-gradient(to right, #000 67px, transparent 67px, #000 calc(67px + var(--fade-left)), #000 calc(100% - var(--fade-right)), transparent 100%);
-}
-
-.track-scroll.is-cut-left {
-  --fade-left: 20px;
-}
-
-.track-scroll.is-cut-right {
-  --fade-right: 20px;
 }
 
 .track svg {
@@ -828,6 +814,32 @@ code {
 .t-plot {
   position: relative;
   flex: none;
+}
+
+/* Fades at the edges of the view, shown where the strip runs on past them.
+   The left one starts where the pinned track names end. */
+.t-fade {
+  position: sticky;
+  width: 20px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.t-fade-left {
+  left: 67px;
+  background: linear-gradient(to right, var(--paper), transparent);
+}
+
+.t-fade-right {
+  right: 0;
+  margin-left: auto;
+  background: linear-gradient(to left, var(--paper), transparent);
+}
+
+.is-cut-left .t-fade-left,
+.is-cut-right .t-fade-right {
+  opacity: 1;
 }
 
 /* Bar labels are HTML over the drawing so they can stick: each one follows
