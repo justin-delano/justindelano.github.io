@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PPI Recorder &ndash; Justin Delano</title>
-  <meta name="description" content="PPI Recorder uses RNA editing to measure many protein interactions in one experiment. I built PyroPPI to estimate how genetic variants affect those interactions.">
+  <meta name="description" content="We used PPI Recorder and PyroPPI to study how 4,950 amino acid substitutions affect interactions between DNA repair proteins in living cells.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/research/ppi-recorder/">
@@ -29,24 +29,44 @@
     <div class="page-head">
       <p class="crumb"><a href="/#research">Research</a></p>
       <h1>PPI Recorder</h1>
-      <p class="statement">With PPI Recorder, we can measure many protein interactions in one experiment and see which ones change when we add a drug or alter a protein.</p>
-      <p class="meta">Manuscript under review</p>
+      <p class="statement">We used RNA editing to measure how 4,950 single amino acid substitutions affect interactions between DNA repair proteins in living mammalian cells.</p>
+      <p class="meta">Manuscript under review. <a href="https://github.com/pinellolab/PyroPPI">PyroPPI on GitHub</a></p>
     </div>
     <div class="prose">
-      <p>We tag pairs of proteins so that when they come close together, an enzyme edits a base in RNA. That edit gives us a record of the interaction. By sequencing RNA from the whole pool, we can compare interactions across genetic variants, drug treatments, and mammalian cell types.</p>
-      <p>I helped develop the assay and wrote PyroPPI, a Python package for analyzing the sequencing data. One challenge is that we get many more reads for some pairs than for others. PyroPPI uses a hierarchical Bayesian model to draw on data from the whole experiment when estimating interactions for pairs with few reads.</p>
-      <p>The model estimates the interaction signal for each pair and how much a variant changes it. Each estimate comes with a credible interval so you can see how uncertain it is.</p>
-      <p>I&rsquo;ll share the results, preprint, and open-source code here when the manuscript is public.</p>
+      <p>Each protein pair has its own RNA reporter. Two short barcodes identify the proteins, and an enzyme edits the RNA when the proteins come close together. A single sequencing read tells us which pair we&rsquo;re looking at and whether the edit happened. That lets us study thousands of pairs in the same experiment.</p>
     </div>
+    <figure class="figure">
+      <a href="/assets/images/ppi-recorder-fig1.png">
+        <img src="/assets/images/ppi-recorder-fig1.png" alt="A barcoded RNA reporter records protein proximity. The plots show how editing changes with drug concentration for ZNF276 and ESR1." width="1432" height="1181">
+      </a>
+      <figcaption class="meta">Figure 1 from our manuscript. Follow panel a from left to right to see how we get from a protein pair to an interaction score. Panels e and f show how two drugs change the signal. <a href="/assets/images/ppi-recorder-fig1.png">View Figure 1 at full size</a></figcaption>
+    </figure>
+    <div class="prose">
+      <h2>Estimating interaction strength with PyroPPI</h2>
+      <p>If we see an edit in 5 of 10 reads for one protein pair and 500 of 1,000 for another, both have a 50% editing rate. We can be much more confident about the second estimate.</p>
+      <p>I developed PyroPPI to account for that uncertainty. It&rsquo;s a hierarchical Bayesian model that uses the edited and total read counts for each pair. When a pair has few reads, the model draws on data from the rest of the experiment to estimate its baseline editing rate. It also estimates how that rate changes with drug treatment or cell type.</p>
+
+      <h2>What does a weaker signal mean?</h2>
+      <p>We studied two pairs of DNA repair proteins, RAD51D&ndash;XRCC2 and RAD51C&ndash;XRCC3. Of the 4,950 missense variants we tested, PyroPPI flagged 343 with a weaker interaction signal.</p>
+      <p>A weaker signal could mean the two proteins bind less tightly, or there could simply be less of one protein in the cell. We measured binding and protein abundance separately for a subset of variants. For one of them, XRCC2 C120R, binding to RAD51D dropped much more than the amount of XRCC2 did.</p>
+    </div>
+    <figure class="figure">
+      <a href="/assets/images/ppi-recorder-fig4.png">
+        <img src="/assets/images/ppi-recorder-fig4.png" alt="Variant effects across four DNA repair proteins. The blue traces in panel d show how the interaction signal varies along RAD51D and XRCC2. Panels f and g show two substitutions where the proteins meet." width="1429" height="1585" loading="lazy">
+      </a>
+      <figcaption class="meta">Figure 4 from our manuscript. In panel d, dips in the blue line mark stretches where amino acid changes tend to weaken the interaction. The orange bars show where PyroPPI flagged the most variants. <a href="/assets/images/ppi-recorder-fig4.png">View Figure 4 at full size</a></figcaption>
+    </figure>
     <dl class="facts">
       <dt>Role</dt>
-      <dd>Assay development and Bayesian modeling</dd>
-      <dt>Authors</dt>
-      <dd><span class="me">Delano J</span>*, Cann P*, Rey NA*, Yu T, Long M, Vidhun T, Zhao J, Cassa CA, Pinello L, Sherwood RI. * These authors contributed equally.</dd>
-      <dt>PyroPPI</dt>
-      <dd>Python, NumPyro, and JAX</dd>
+      <dd>I developed PyroPPI and made the figures. I also helped design the libraries, analyze the data, and write the manuscript.</dd>
+      <dt>Code</dt>
+      <dd><a href="https://github.com/pinellolab/PyroPPI">pinellolab/PyroPPI</a> (Python, NumPyro, JAX)</dd>
+      <dt>Notebooks</dt>
+      <dd><a href="https://github.com/pinellolab/PyroPPI/blob/main/vignettes/rad51x9/rad51x9.ipynb">Mapping protein interactions</a> and <a href="https://github.com/pinellolab/PyroPPI/blob/main/vignettes/deep_mutational_scanning/deep_mutational_scanning.ipynb">analyzing the RAD51D and XRCC2 scans</a></dd>
       <dt>Talks</dt>
       <dd><a href="/#talk-ismb-2026">ISMB 2026</a> and <a href="/#talk-necb-2026">NECB 2026</a></dd>
+      <dt>Manuscript</dt>
+      <dd><span class="me">Delano J</span>*, Cann P*, Rey NA*, Yu T, Long M, Vidhun T, Zhao J, Cassa CA, Pinello L, Sherwood RI. PPI Recorder: high-throughput recording of protein-protein interactions through proximity-dependent RNA editing. * These authors contributed equally.</dd>
     </dl>
   </main>
   <!-- site-footer: keep identical on every page -->
