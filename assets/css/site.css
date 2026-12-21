@@ -547,6 +547,35 @@ code {
   font-size: 0.84rem;
 }
 
+/* The timeline symbols, repeated beside the entries they stand for. */
+.mark-paper::before,
+.mark-preprint::before,
+.mark-talk::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.45rem;
+  border: 1.5px solid;
+  color: var(--base-t);
+}
+
+.mark-paper::before,
+.mark-preprint::before {
+  border-radius: 50%;
+}
+
+.mark-paper::before,
+.mark-talk::before {
+  background: currentColor;
+}
+
+.mark-talk::before {
+  color: var(--base-g);
+  transform: rotate(45deg) scale(0.85);
+}
+
 @media (max-width: 34rem) {
   .rows > li {
     grid-template-columns: minmax(0, 1fr);
