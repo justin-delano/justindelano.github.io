@@ -39,13 +39,13 @@
       cls: "t-labs",
       rows: [
         [
-          { kind: "block", start: 2018.4, end: 2021.37, label: "Radivojac lab, Northeastern",
+          { kind: "block", start: 2018.4, end: 2021.37, label: "Radivojac lab",
             href: "#citation-impact", title: "Undergraduate researcher with Predrag Radivojac, Northeastern University, 2018 to 2021" },
-          { kind: "block", start: 2021.67, end: null, label: "Pinello lab, HMS, MGH, and Broad",
+          { kind: "block", start: 2021.67, end: null, label: "Pinello lab",
             href: "#research", title: "Pinello lab at Harvard Medical School, Massachusetts General Hospital, and the Broad Institute, 2021 to present" },
         ],
         [
-          { kind: "block", start: 2020.5, end: 2021.6, label: "Dubach lab, MGH",
+          { kind: "block", start: 2020.5, end: 2021.6, label: "Dubach lab",
             href: "#parp-trapping", title: "Computational biomedical researcher with Matt Dubach, Massachusetts General Hospital, 2020 to 2021" },
         ],
       ],
