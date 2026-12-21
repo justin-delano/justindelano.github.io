@@ -702,6 +702,8 @@ code {
   overflow-y: hidden;
   /* Keep a focused link clear of the pinned track names. */
   scroll-padding-left: 68px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
 }
 
 .track svg {
