@@ -793,6 +793,20 @@ code {
   scroll-padding-left: 68px;
   scrollbar-width: thin;
   scrollbar-color: var(--rule) transparent;
+  /* Fade the strip where it runs on past the view. The track names keep
+     their 67px column clear. */
+  --fade-left: 0px;
+  --fade-right: 0px;
+  -webkit-mask-image: linear-gradient(to right, #000 67px, transparent 67px, #000 calc(67px + var(--fade-left)), #000 calc(100% - var(--fade-right)), transparent 100%);
+  mask-image: linear-gradient(to right, #000 67px, transparent 67px, #000 calc(67px + var(--fade-left)), #000 calc(100% - var(--fade-right)), transparent 100%);
+}
+
+.track-scroll.is-cut-left {
+  --fade-left: 20px;
+}
+
+.track-scroll.is-cut-right {
+  --fade-right: 20px;
 }
 
 .track svg {
