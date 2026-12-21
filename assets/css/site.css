@@ -715,10 +715,42 @@ code {
 .track .t-names {
   position: sticky;
   left: 0;
+  z-index: 1;
 }
 
 .t-names-bg {
   fill: var(--paper);
+}
+
+.t-plot {
+  position: relative;
+  flex: none;
+}
+
+/* Bar labels are HTML over the drawing so they can stick: each one follows
+   the left edge of the view for as long as its bar is in it. */
+.t-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font: 11px/14px var(--sans);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.t-labels > div {
+  position: absolute;
+}
+
+.t-labels span {
+  display: block;
+  width: max-content;
+  position: sticky;
+  left: 68px;
+}
+
+.t-labels .is-hot {
+  text-decoration: underline;
 }
 
 .track figcaption {
@@ -765,11 +797,6 @@ code {
 
 .t-year {
   font-variant-numeric: tabular-nums;
-}
-
-.t-label {
-  fill: var(--ink);
-  font-size: 11px;
 }
 
 .t-intron {
@@ -832,11 +859,6 @@ code {
   transform: scale(1.25);
 }
 
-.track a:hover .t-label,
-.track a:focus-visible .t-label {
-  text-decoration: underline;
-}
-
 .t-cover {
   fill: var(--paper);
   transform-box: fill-box;
@@ -848,9 +870,18 @@ code {
   animation: track-reveal 450ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
+.track.is-drawing .t-labels {
+  animation: track-labels-reveal 450ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
 @keyframes track-reveal {
   from { transform: scaleX(1); }
   to   { transform: scaleX(0); }
+}
+
+@keyframes track-labels-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
 }
 
 /* ---------- Motion ---------- */
