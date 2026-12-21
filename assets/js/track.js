@@ -261,6 +261,11 @@
 
     const H = y;
 
+    // Today, as a line from the ruler down to the foot of the last row.
+    if (NOW > DOMAIN[0] && NOW < DOMAIN[1]) {
+      out.push('<line class="t-now" x1="' + r(x(NOW)) + '" y1="' + (RULER_H - 8) + '" x2="' + r(x(NOW)) + '" y2="' + (H - TRACK_GAP - 6) + '"/>');
+    }
+
     // The track names sit in their own drawing, which stays at the left edge
     // while the strip scrolls underneath it.
     hot = [];
