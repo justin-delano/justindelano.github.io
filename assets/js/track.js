@@ -41,7 +41,7 @@
         [
           { kind: "block", start: 2018.4, end: 2021.37, label: "Radivojac lab",
             href: "#citation-impact", title: "Undergraduate researcher with Predrag Radivojac, Northeastern University, 2018 to 2021" },
-          { kind: "block", start: 2021.67, end: null, label: "Pinello lab",
+          { kind: "block", start: 2021.67, end: 2027.37, label: "Pinello lab",
             href: "#research", title: "Pinello lab at Harvard Medical School, Massachusetts General Hospital, and the Broad Institute, 2021 to present" },
         ],
         [
@@ -219,9 +219,15 @@
             const tight = f.end === null && lw > x1 - x0;
             const hitX = tight ? x1 - lw : x0;
             const k = key++;
-            const inner =
-              '<rect class="t-hit" x="' + r(hitX) + '" y="' + (y - 4) + '" width="' + r(Math.max(x1 - x0, lw)) + '" height="' + (rowH - 2) + '"/>' +
-              bar("t-exon", x0, x0 + Math.max(x1 - x0, 3), y, EXON_H, true);
+            // A bar that runs past today is dashed from there on, like an exon.
+            const solidEnd = Math.min(x0 + Math.max(x1 - x0, 3), x(NOW));
+            let inner = '<rect class="t-hit" x="' + r(hitX) + '" y="' + (y - 4) + '" width="' + r(Math.max(x1 - x0, lw)) + '" height="' + (rowH - 2) + '"/>';
+            if (x1 > solidEnd) {
+              inner += bar("t-exon-open", solidEnd, x1, y + 0.5, EXON_H - 1, true);
+            }
+            if (solidEnd > x0) {
+              inner += bar("t-exon", x0, solidEnd, y, EXON_H, x1 <= solidEnd);
+            }
             labels.push(label(f.label, x0, y + EXON_H + 13, x1, tight ? x1 : W - 2, k));
             body.push(link(f, k, inner));
           } else {
