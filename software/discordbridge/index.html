@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DiscordBridge &ndash; Justin Delano</title>
-  <meta name="description" content="I built DiscordBridge to bring Discord chat, voice, and video into Playnite, with controller support and offline search across recent conversations.">
+  <meta name="description" content="I built DiscordBridge to bring Discord into Playnite so players can join a voice call and launch a game with the same controller.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/software/discordbridge/">
@@ -33,7 +33,7 @@
     <div class="page-head">
       <p class="crumb"><a href="/#software">Software</a></p>
       <h1>DiscordBridge</h1>
-      <p class="statement">I built DiscordBridge so players can answer a Discord call with a controller, join a voice channel, or watch a friend&rsquo;s stream without leaving Playnite.</p>
+      <p class="statement">I built DiscordBridge so players can launch a game and join their friends on Discord without leaving Playnite or putting down the controller.</p>
       <p class="meta">2026 to present. <span data-gh="downloads" data-repo="justin-delano/DiscordBridge">7</span> downloads on GitHub.</p>
     </div>
 
@@ -41,12 +41,12 @@
       <a href="/assets/images/discordbridge-playnite.png">
         <img src="/assets/images/discordbridge-playnite.png" alt="A Discord conversation inside Playnite, with servers and channels on the left and the member list on the right." width="2196" height="1279">
       </a>
-      <figcaption class="meta">The desktop layout brings the channel list, conversation, and voice controls into Playnite&rsquo;s main window.</figcaption>
+      <figcaption class="meta">DiscordBridge in Playnite&rsquo;s desktop view. The voice controls sit just below the channel list.</figcaption>
     </figure>
 
     <div class="prose">
-      <p>I designed 224 interface elements that Playnite theme authors can combine in XAML. The same components that make up the desktop chat window also work in a compact fullscreen layout showing just who&rsquo;s speaking and a mute button.</p>
-      <p>I integrated Discord&rsquo;s desktop and web clients with a local SQLite cache. Conversations open from the cache while new messages load, and previously viewed messages stay searchable offline.</p>
+      <p>I designed the extension to use Discord&rsquo;s desktop and web clients together. The desktop app can handle a voice call while the web client sends messages and loads images. Both stay in the background so the game keeps focus.</p>
+      <p>Both integrations share a set of XAML controls. A theme author can take the voice controls from the chat window above and put them next to the Play button in a fullscreen theme.</p>
     </div>
 
     <dl class="facts">
