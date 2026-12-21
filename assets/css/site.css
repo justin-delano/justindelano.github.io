@@ -379,6 +379,11 @@ code {
     text-decoration-thickness: 1.5px;
   }
 
+  /* The envelope icon already leads to the contact section. */
+  .sidebar nav a[href="#contact"] {
+    display: none;
+  }
+
   .sidebar-out {
     margin-top: 0;
   }
