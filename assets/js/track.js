@@ -282,7 +282,12 @@
       // The span on view, the way a genome browser shows its coordinates.
       '<text class="t-year" x="0" y="' + (RULER_H - 13) + '">' + firstYear + "\u2013" + lastYear + "</text>" + names.join("") +
       "</svg>" +
-      '<div class="t-plot"><svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Education, affiliations, papers, talks, and posters from ' + firstYear + ' to ' + lastYear + '" width="' + (W - NAMES_W) + '" height="' + H +
+      // Two strips that stay at the edges of the view and fade the drawing
+      // under them. They take up no room, and the labels sit above them.
+      '<div class="t-plot">' +
+      '<div class="t-fade t-fade-left" style="height:' + H + "px;margin-bottom:-" + H + 'px"></div>' +
+      '<div class="t-fade t-fade-right" style="height:' + H + "px;margin-bottom:-" + H + 'px"></div>' +
+      '<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Education, affiliations, papers, talks, and posters from ' + firstYear + ' to ' + lastYear + '" width="' + (W - NAMES_W) + '" height="' + H +
       '" viewBox="' + NAMES_W + " 0 " + (W - NAMES_W) + " " + H + '">' +
       out.join("") + body.join("") +
       '<rect class="t-cover" x="' + LEFT + '" y="' + RULER_H + '" width="' + (W - LEFT) + '" height="' + (H - RULER_H) + '" pointer-events="none"/>' +
