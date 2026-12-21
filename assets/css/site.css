@@ -550,7 +550,8 @@ code {
 /* The timeline symbols, repeated beside the entries they stand for. */
 .mark-paper::before,
 .mark-preprint::before,
-.mark-talk::before {
+.mark-talk::before,
+.mark-poster::before {
   content: "";
   display: inline-block;
   box-sizing: border-box;
@@ -571,7 +572,8 @@ code {
   background: currentColor;
 }
 
-.mark-talk::before {
+.mark-talk::before,
+.mark-poster::before {
   color: var(--base-g);
   transform: rotate(45deg) scale(0.85);
 }
