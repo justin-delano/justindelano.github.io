@@ -278,9 +278,7 @@
     scroll.innerHTML =
       '<svg xmlns="http://www.w3.org/2000/svg" class="t-names" width="' + NAMES_W + '" height="' + H +
       '" viewBox="0 0 ' + NAMES_W + " " + H + '">' +
-      '<rect class="t-names-bg" width="' + NAMES_W + '" height="' + H + '"/>' +
-      // The span on view, the way a genome browser shows its coordinates.
-      '<text class="t-year" x="0" y="' + (RULER_H - 13) + '">' + firstYear + "\u2013" + lastYear + "</text>" + names.join("") +
+      '<rect class="t-names-bg" width="' + NAMES_W + '" height="' + H + '"/>' + names.join("") +
       "</svg>" +
       // Two strips that stay at the edges of the view and fade the drawing
       // under them. They take up no room, and the labels sit above them.
