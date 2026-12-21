@@ -641,18 +641,6 @@ code {
   -webkit-box-decoration-break: clone;
 }
 
-/* ---------- Plain definition-style lists (education, contact) ---------- */
-
-.plain {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.plain > li {
-  padding-block: 0.2rem;
-}
-
 /* ---------- Project and index pages ---------- */
 
 .page-head {
