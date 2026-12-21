@@ -141,7 +141,7 @@ img {
 }
 
 code {
-  font: 0.86em var(--mono);
+  font: 0.8em var(--mono);
   background: var(--wash);
   padding: 0.1em 0.3em;
 }
