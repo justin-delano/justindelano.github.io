@@ -486,6 +486,7 @@ code {
   grid-column: 1 / -1;
   max-width: 39rem;
   margin: 0.2rem 0 0;
+  text-wrap: pretty;
   font-size: 1.1875rem;
   line-height: 1.45;
 }
