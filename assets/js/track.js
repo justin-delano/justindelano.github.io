@@ -51,7 +51,8 @@
       ],
     },
     {
-      // Papers (circles) and presentations (diamonds) share one row.
+      // Papers (circles) and presentations (diamonds) share one row. An open
+      // circle is a preprint and an open diamond is a poster.
       name: "Research",
       cls: "t-papers",
       rows: [[
@@ -70,10 +71,10 @@
           title: "Measuring chromatin accessibility with varACCESS (bioRxiv preprint, December 2026)" },
         { kind: "diamond", at: 2019.93, href: "#talk-cagi-2019",
           title: "Talk and poster on missense variation and post-translational modifications, CAGI* Workshop, December 6–8, 2019" },
-        { kind: "diamond", at: 2020.53, href: "#talk-ismb-2020",
+        { kind: "diamond", at: 2020.53, open: true, href: "#talk-ismb-2020",
           title: "Virtual poster on the citation impact of computational biology conferences, ISMB, July 13–16, 2020" },
         // Place presentations with year-only dates at midyear.
-        { kind: "diamond", at: 2023.5, href: "#talk-nlm-2023",
+        { kind: "diamond", at: 2023.5, open: true, href: "#talk-nlm-2023",
           title: "First PPI Recorder poster at the NLM T15 Training Conference, 2023" },
         { kind: "diamond", at: 2026.54, href: "#talk-ismb-2026",
           title: "PPI Recorder talk at ISMB, July 2026" },
@@ -239,7 +240,7 @@
             const headY = base - (f.kind === "diamond" ? TALK_RISE : PAPER_RISE) - (stepped ? STEP : 0);
             let head;
             if (f.kind === "diamond") {
-              head = '<path class="t-head" d="M' + cx + " " + (headY - 5.5) + "l5.5 5.5l-5.5 5.5l-5.5 -5.5z" + '"/>';
+              head = '<path class="t-head' + (f.open ? " t-head-open" : "") + '" d="M' + cx + " " + (headY - 5.5) + "l5.5 5.5l-5.5 5.5l-5.5 -5.5z" + '"/>';
             } else {
               head = '<circle class="t-head' + (f.open ? " t-head-open" : "") + '" cx="' + cx + '" cy="' + headY + '" r="4.5"/>';
             }
