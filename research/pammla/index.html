@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PAMmla &ndash; Justin Delano</title>
-  <meta name="description" content="PAMmla predicts the PAM preference of 64 million engineered Cas9 variants. I built the public web interface for exploring those predictions.">
+  <meta name="description" content="PAMmla predicts which DNA motifs 64 million engineered Cas9 variants recognize. I helped build the web tool for searching those predictions.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/research/pammla/">
@@ -32,21 +32,24 @@
     <div class="page-head">
       <p class="crumb"><a href="/#research">Research</a></p>
       <h1>PAMmla</h1>
-      <p class="statement">Machine learning prediction of Cas9 PAM preference across 64 million engineered variants, with a public web interface.</p>
+      <p class="statement">Cas9 needs a short stretch of DNA called a PAM next to the site it cuts. PAMmla predicts which versions of Cas9 will recognize the PAM at a site you want to edit.</p>
       <p class="meta"><a href="https://doi.org/10.1038/s41586-025-09021-y"><i>Nature</i></a>, 2025.</p>
     </div>
 
     <div class="prose">
-      <p>Cas9 can only cut next to a short DNA motif called a PAM, which limits where in the genome it can be aimed; engineered variants that accept more motifs widen the range but cut in more unintended places. PAMmla maps amino acid sequence to PAM preference, trained on close to 1,000 characterized engineered SpCas9 variants and extended to predictions for 64 million, from which enzymes can be selected that edit efficiently in human cells with lower off-target activity than existing engineered variants; the paper applies this to targeting the <i>RHO</i> P23H allele while sparing the healthy copy. I delivered the public web interface with Rachel Silverstein and Luca Pinello, which returns the predicted variants for a target site or the predicted PAM profile of a specified variant, and has been used by over 1,300 researchers worldwide.</p>
+      <p>Engineering Cas9 to recognize more PAMs gives you more places to cut. It can also increase the chance of cutting in the wrong place. Sometimes you want an enzyme that&rsquo;s especially picky about the PAM it recognizes.</p>
+      <p>The team measured PAM preferences for nearly 1,000 engineered SpCas9 variants. They used those measurements to train a machine learning model that predicts PAM preferences from amino acid sequences, then ran it on 64 million variants.</p>
+      <p>In human cells, selected variants edited efficiently with fewer off-target edits than existing engineered variants. In one example, the team targeted the P23H mutation in <i>RHO</i> while leaving the healthy copy of the gene intact.</p>
+      <p>I built the <a href="https://pammla.streamlit.app/">web tool</a> with Rachel Silverstein and Luca Pinello. You can enter a target site to find candidate enzymes, or start with a Cas9 variant and look up the PAMs it&rsquo;s likely to recognize. More than 1,300 researchers have used it.</p>
     </div>
 
     <dl class="facts">
       <dt>Role</dt>
-      <dd>Web interface, with R. A. Silverstein and L. Pinello.</dd>
+      <dd>Web development with Rachel Silverstein and Luca Pinello</dd>
       <dt>Web tool</dt>
       <dd><a href="https://pammla.streamlit.app/">pammla.streamlit.app</a></dd>
       <dt>Paper</dt>
-      <dd><a href="https://doi.org/10.1038/s41586-025-09021-y"><i>Nature</i> 643:539&ndash;550 (2025)</a>. Accepted manuscript free at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12449813/">PMC</a>.</dd>
+      <dd><a href="https://doi.org/10.1038/s41586-025-09021-y"><i>Nature</i> 643:539&ndash;550 (2025)</a>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12449813/">Free manuscript on PubMed Central</a></dd>
       <dt>Code</dt>
       <dd><a href="https://github.com/RachelSilverstein/PAMmla">RachelSilverstein/PAMmla</a></dd>
       <dt>Citation</dt>

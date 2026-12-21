@@ -19,18 +19,18 @@
 
   const TRACKS = [
     {
-      name: "Training",
+      name: "Education",
       cls: "t-training",
       rows: [[
         {
           kind: "gene",
           exons: [
             { start: 2018, end: 2020.37, label: "BS", href: "/#education",
-              title: "BS Mathematics, Northeastern University, 2020" },
+              title: "BS in Mathematics, Northeastern University, 2020" },
             { start: 2020.67, end: 2021.37, label: "MS", href: "/#education",
-              title: "MS Applied Mathematics, Northeastern University, 2021" },
+              title: "MS in Applied Mathematics, Northeastern University, 2021" },
             { start: 2021.67, end: 2027.37, label: "PhD", href: "/#education",
-              title: "PhD Biomedical Informatics, Harvard University, expected May 2027" },
+              title: "PhD in Biomedical Informatics, Harvard University, expected May 2027" },
           ],
         },
       ]],
@@ -58,23 +58,23 @@
       cls: "t-papers",
       rows: [[
         { kind: "lollipop", at: 2020.1, href: "/#citation-impact",
-          title: "Bioinformatics, 2020: citation-based impact of the computational biology conferences" },
+          title: "Citation impact of computational biology conferences (Bioinformatics, 2020)" },
         { kind: "lollipop", at: 2020.26, href: "/#class-priors",
-          title: "AAAI, 2020: class prior estimation with biased positives and unlabeled examples" },
+          title: "Estimating class priors from biased positive and unlabeled data (AAAI, 2020)" },
         { kind: "lollipop", at: 2024.06, href: "/#parp-trapping",
-          title: "Cell Chemical Biology, 2024: PARP trapping and the inhibitor dissociation rate constant" },
+          title: "How drug binding affects PARP trapping (Cell Chemical Biology, 2024)" },
         { kind: "lollipop", at: 2025.31, href: "/#pammla",
-          title: "Nature, 2025: custom CRISPR-Cas9 PAM variants (PAMmla)" },
+          title: "PAMmla predicts which DNA motifs Cas9 recognizes (Nature, 2025)" },
         { kind: "lollipop", at: 2026.17, href: "/#crispr-clear",
-          title: "Nature Communications, 2026: nucleotide-resolution mapping of regulatory elements (CRISPR-CLEAR)" },
+          title: "Mapping the CD19 enhancer with CRISPR-CLEAR (Nature Communications, 2026)" },
         // PPI Recorder has no public posting date, so it has no marker here.
         // Add one when the preprint goes up.
         { kind: "lollipop", at: 2026.94, open: true, href: "/#varaccess",
-          title: "bioRxiv preprint, December 2026: varACCESS" },
+          title: "Measuring chromatin accessibility with varACCESS (bioRxiv preprint, December 2026)" },
         { kind: "diamond", at: 2026.54, href: "/#talk-ismb-2026",
-          title: "Talk at ISMB, July 2026" },
+          title: "PPI Recorder talk at ISMB, July 2026" },
         { kind: "diamond", at: 2026.79, href: "/#talk-necb-2026",
-          title: "Talk at NECB, October 2026" },
+          title: "PPI Recorder talk at the New England Computational Biology Symposium, October 2026" },
       ]],
     },
   ];
@@ -213,7 +213,7 @@
     }
 
     scroll.innerHTML =
-      '<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Timeline, 2018 to 2027" width="' + W + '" height="' + H +
+      '<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Education, labs, papers, and talks from 2018 to 2027" width="' + W + '" height="' + H +
       '" viewBox="0 0 ' + W + " " + H + '">' +
       out.join("") + body.join("") +
       '<rect class="t-cover" x="' + LEFT + '" y="' + RULER_H + '" width="' + (W - LEFT) + '" height="' + (H - RULER_H) + '" pointer-events="none"/>' +

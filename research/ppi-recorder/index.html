@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PPI Recorder &ndash; Justin Delano</title>
-  <meta name="description" content="PPI Recorder: high-throughput profiling of protein-protein interactions across coding variants, drug treatments, and cell types.">
+  <meta name="description" content="PPI Recorder uses RNA editing to measure many protein interactions in one experiment. I built PyroPPI to estimate how genetic variants affect those interactions.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/research/ppi-recorder/">
@@ -29,22 +29,22 @@
     <div class="page-head">
       <p class="crumb"><a href="/#research">Research</a></p>
       <h1>PPI Recorder</h1>
-      <p class="statement">Pooled measurement of protein&ndash;protein interactions through proximity-dependent RNA editing.</p>
-      <p class="meta">Under review. The manuscript is not public yet, so this page covers the approach and leaves out the findings.</p>
+      <p class="statement">With PPI Recorder, we can measure many protein interactions in one experiment and see which ones change when we add a drug or alter a protein.</p>
+      <p class="meta">Manuscript under review</p>
     </div>
     <div class="prose">
-      <p>Sequencing turns up far more coding variants than anyone can test, and whether a variant disrupts a protein&rsquo;s interactions is usually answered one pair at a time. When two tagged proteins come together, the event is written into RNA as a base edit, so many pairs are read out as sequence from a single pooled experiment, across coding variants, drug treatments, and mammalian cell types. I developed PyroPPI, an open-source Bayesian modeling package built in NumPyro and JAX that estimates interaction signal and variant effects from the pooled sequencing data, with hierarchical shrinkage across pairs and a posterior interval on every estimate.</p>
-      <p>Results, the preprint, and the code will be posted when the manuscript is public.</p>
+      <p>We tag pairs of proteins so that when they come close together, an enzyme edits a base in RNA. That edit gives us a record of the interaction. By sequencing RNA from the whole pool, we can compare interactions across genetic variants, drug treatments, and mammalian cell types.</p>
+      <p>I helped develop the assay and wrote PyroPPI, a Python package for analyzing the sequencing data. One challenge is that we get many more reads for some pairs than for others. PyroPPI uses a hierarchical Bayesian model to draw on data from the whole experiment when estimating interactions for pairs with few reads.</p>
+      <p>The model estimates the interaction signal for each pair and how much a variant changes it. Each estimate comes with a credible interval so you can see how uncertain it is.</p>
+      <p>I&rsquo;ll share the results, preprint, and open-source code here when the manuscript is public.</p>
     </div>
     <dl class="facts">
       <dt>Role</dt>
-      <dd>Assay development and the statistical model.</dd>
+      <dd>Assay development and Bayesian modeling</dd>
       <dt>Authors</dt>
-      <dd><span class="me">Delano J</span>*, Cann P*, Rey NA*, Yu T, Long M, Vidhun T, Zhao J, Cassa CA, Pinello L, Sherwood RI. * equal contribution.</dd>
-      <dt>Built with</dt>
-      <dd>NumPyro, JAX, Python</dd>
-      <dt>Status</dt>
-      <dd>Manuscript under review</dd>
+      <dd><span class="me">Delano J</span>*, Cann P*, Rey NA*, Yu T, Long M, Vidhun T, Zhao J, Cassa CA, Pinello L, Sherwood RI. * These authors contributed equally.</dd>
+      <dt>PyroPPI</dt>
+      <dd>Python, NumPyro, and JAX</dd>
       <dt>Talks</dt>
       <dd><a href="/#talk-ismb-2026">ISMB 2026</a> and <a href="/#talk-necb-2026">NECB 2026</a></dd>
     </dl>

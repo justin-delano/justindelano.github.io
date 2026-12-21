@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>jdgenometracks &ndash; Justin Delano</title>
-  <meta name="description" content="jdgenometracks is a Python package for plotting genomic tracks with Plotly or Matplotlib from one set of track definitions.">
+  <meta name="description" content="With jdgenometracks, you can plot BED and bedGraph files in Python and use the same tracks for interactive Plotly plots and static Matplotlib figures.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/software/jdgenometracks/">
@@ -32,12 +32,15 @@
     <div class="page-head">
       <p class="crumb"><a href="/#software">Software</a></p>
       <h1>jdgenometracks</h1>
-      <p class="statement">A Python package for plotting genomic tracks with Plotly or Matplotlib from one set of track definitions.</p>
+      <p class="statement">I wrote jdgenometracks so I could explore genomic data in Plotly and reuse the same track definitions to make a figure in Matplotlib.</p>
       <p class="meta">2024. Version 0.2.1 on PyPI.</p>
     </div>
 
     <div class="prose">
-      <p>The same definitions produce both the interactive version used to explore the data and the static figure that goes into a paper. It reads BED and bedGraph files, draws them as points, lines, or boxes, provides axis and spacer tracks, and arranges tracks in multiple columns to compare regions or samples.</p>
+      <p>For the <a href="/research/crispr-clear/">CRISPR-CLEAR</a> paper, I needed to compare results from two analyses of the same screen. Lining up the plots by genomic position made it easy to see where the two methods agreed.</p>
+      <p>The package reads BED and bedGraph files. You can draw points, lines, or boxes, add axes and spacers, and put samples or regions side by side.</p>
+      <h2>Plotting a signal and its peaks</h2>
+      <p>This example plots the signal from a bedGraph file above the peaks from a BED file. Both tracks share a genomic axis.</p>
 
 <pre><code>import jdgenometracks as jdg
 
@@ -63,7 +66,7 @@ tracks = [
 fig = jdg.PlotlyPlotter(tracks, total_height=800).plot_all_tracks()
 fig.show()</code></pre>
 
-      <p>The same list of tracks goes to <code>jdg.MPLPlotter</code> for a Matplotlib figure. The package produced the screen plots in the <a href="/research/crispr-clear/">CRISPR-CLEAR</a> paper, which cites it in the methods.</p>
+      <p>To make a static figure in Matplotlib, pass the same <code>tracks</code> list to <code>jdg.MPLPlotter</code>.</p>
     </div>
 
     <dl class="facts">
@@ -74,7 +77,7 @@ fig.show()</code></pre>
       <dt>Install</dt>
       <dd><code>pip install jdgenometracks</code></dd>
       <dt>Links</dt>
-      <dd><a href="https://github.com/justin-delano/jdgenometracks">Source</a>, <a href="https://pypi.org/project/jdgenometracks/">PyPI</a></dd>
+      <dd><a href="https://github.com/justin-delano/jdgenometracks">Source code</a>, <a href="https://pypi.org/project/jdgenometracks/">PyPI</a></dd>
     </dl>
 
   </main>

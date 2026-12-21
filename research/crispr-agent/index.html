@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CRISPR-Agent &ndash; Justin Delano</title>
-  <meta name="description" content="CRISPR-Agent: agent-based design of therapeutic CRISPR editing strategies for disease-associated genetic variants.">
+  <meta name="description" content="CRISPR-Agent compares six approaches to editing disease-associated variants and shows how each recommendation was made.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/research/crispr-agent/">
@@ -32,21 +32,21 @@
     <div class="page-head">
       <p class="crumb"><a href="/#research">Research</a></p>
       <h1>CRISPR-Agent</h1>
-      <p class="statement">Agent-based design of therapeutic CRISPR editing strategies for disease-associated genetic variants.</p>
-      <p class="meta">In progress. Nothing is published yet, so this page covers the system and leaves out the findings.</p>
+      <p class="statement">Which CRISPR tools could edit a particular disease-associated variant? CRISPR-Agent compares six approaches and shows how it arrived at each recommendation.</p>
+      <p class="meta">Work in progress</p>
     </div>
 
     <div class="prose">
-      <p>Correcting a disease-associated variant means choosing an editing approach, and each one places different demands on the sequence around the target. CRISPR-Agent encodes that domain expertise as validated schemas and agent tools across six editing modalities, including nuclease, base, prime, and epigenome editing; each tool validates its own inputs and outputs, so a strategy that violates the constraints of its modality fails rather than returning as unchecked text. I co-led the project, architected the backend, and built an interactive interface that traces each agent tool call and decision, exposing the provenance of every recommended strategy at multiple levels of detail.</p>
+      <p>The DNA on either side of a variant matters when you choose an editor. A site that one editor can reach may be out of range for another.</p>
+      <p>We gave the agent a separate set of rules for each editing method. The tools it calls check their inputs and outputs against those rules and reject designs that don&rsquo;t fit the target sequence.</p>
+      <p>I co-led the project, designed the backend, and built the interface. You can open any recommendation to see which tools the agent called, what it sent them, and what each one returned.</p>
     </div>
 
     <dl class="facts">
       <dt>Role</dt>
-      <dd>Co-lead. Backend architecture and the interface.</dd>
-      <dt>Covers</dt>
-      <dd>Nuclease, base, prime, and epigenome editing, among six modalities</dd>
-      <dt>Status</dt>
-      <dd>In progress</dd>
+      <dd>Project co-lead, backend design, and user interface</dd>
+      <dt>Methods</dt>
+      <dd>Six approaches, including nuclease, base, prime, and epigenome editing</dd>
     </dl>
 
   </main>

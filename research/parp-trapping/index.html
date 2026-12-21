@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PARP trapping kinetics &ndash; Justin Delano</title>
-  <meta name="description" content="How strongly a PARP inhibitor traps PARP1 on damaged DNA is governed by its dissociation rate constant, not by physical stalling.">
+  <meta name="description" content="We used live-cell measurements and kinetic models to explain how the time a drug stays bound to PARP1 affects trapping at sites of DNA damage.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/research/parp-trapping/">
@@ -32,19 +32,21 @@
     <div class="page-head">
       <p class="crumb"><a href="/#research">Research</a></p>
       <h1>PARP trapping kinetics</h1>
-      <p class="statement">PARP inhibitor trapping potency is set by the drug&rsquo;s dissociation rate constant, not by a stabilized PARP1&ndash;DNA complex.</p>
+      <p class="statement">Some cancer drugs appear to trap the enzyme PARP1 on damaged DNA. Our models showed how the enzyme could keep letting go and binding again, yet still look trapped.</p>
       <p class="meta"><a href="https://doi.org/10.1016/j.chembiol.2023.12.019"><i>Cell Chemical Biology</i></a>, 2024.</p>
     </div>
 
     <div class="prose">
-      <p>PARP inhibitors are a class of cancer drug thought to work largely by trapping the PARP1 enzyme on damaged DNA, and the clinical drugs differ widely in how strongly they trap. That difference had been attributed to the drug stabilizing the PARP1&ndash;DNA complex. Live-cell measurements of PARP1 binding and inhibitor dissociation instead identify the inhibitor&rsquo;s dissociation rate constant as the determinant: inhibitor-bound PARP1 cannot synthesize the PAR chains that recruit the proteins which normally displace it, so it repeatedly rebinds damaged DNA, reproducing trapping without a stabilized complex and framing trapping potency in terms of how long a drug stays bound within DNA damage condensates. I formulated the kinetic models and simulations with Matt Dubach.</p>
+      <p>PARP inhibitors vary widely in how strongly they trap PARP1. One explanation was that some drugs hold the enzyme more tightly against the DNA. Matt Dubach and I built kinetic models and ran simulations to see whether repeated binding could explain the difference.</p>
+      <p>Normally, PARP1 makes a polymer called poly(ADP-ribose), or PAR. PAR chains recruit proteins that help dislodge PARP1 from damaged DNA. While an inhibitor is bound, PARP1 can&rsquo;t make those chains. Even after the enzyme lets go of the DNA, it can bind again at the same site.</p>
+      <p>Our live-cell measurements linked trapping to the inhibitor&rsquo;s dissociation rate constant, which tells us how quickly the drug comes off PARP1. The slower the drug came off, the stronger the trapping.</p>
     </div>
 
     <dl class="facts">
       <dt>Role</dt>
-      <dd>Kinetic modeling and simulations.</dd>
+      <dd>Kinetic modeling and simulations</dd>
       <dt>Paper</dt>
-      <dd><a href="https://doi.org/10.1016/j.chembiol.2023.12.019"><i>Cell Chemical Biology</i> 31(7):1373&ndash;1382 (2024)</a>. Author manuscript at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11259578/">PMC</a>.</dd>
+      <dd><a href="https://doi.org/10.1016/j.chembiol.2023.12.019"><i>Cell Chemical Biology</i> 31(7):1373&ndash;1382 (2024)</a>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11259578/">Free manuscript on PubMed Central</a></dd>
       <dt>Preprint</dt>
       <dd><a href="https://doi.org/10.1101/2022.04.27.489674">bioRxiv, 2022</a></dd>
       <dt>Code</dt>

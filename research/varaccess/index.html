@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>varACCESS &ndash; Justin Delano</title>
-  <meta name="description" content="varACCESS measures the effects of thousands of genetic variants on chromatin accessibility in one pooled experiment, by recording accessibility as deaminase edits.">
+  <meta name="description" content="With varACCESS, we can test thousands of genetic variants in one experiment to see how they affect chromatin accessibility.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/research/varaccess/">
@@ -29,23 +29,30 @@
     <div class="page-head">
       <p class="crumb"><a href="/#research">Research</a></p>
       <h1>varACCESS</h1>
-      <p class="statement">Pooled measurement of variant effects on chromatin accessibility, recorded as deaminase edits at the native locus.</p>
+      <p class="statement">A single DNA change can make a stretch of DNA easier or harder for proteins to reach. We built varACCESS to measure that difference for thousands of variants at once.</p>
       <p class="meta"><a href="https://doi.org/10.64898/2026.12.07.772032">bioRxiv preprint</a>, December 2026. Under review.</p>
     </div>
     <figure class="figure">
-      <img src="/assets/images/varaccess-fig1.webp" alt="A barcoded sequence library is integrated by lentivirus, DddA edits cytosines at a rate that depends on accessibility, and the edits are sequenced; four panels below show replicate agreement, editing by sequence class, the effect of random substitutions, and agreement with HepG2 ATAC-seq." width="1280" height="612">
-      <figcaption class="meta">Figure 1 from the preprint: assay schematic (a), replicate correlation (b), editing by sequence class (c), effect of random substitutions on promoter editing (d), and correlation with HepG2 ATAC-seq (e).</figcaption>
+      <img src="/assets/images/varaccess-fig1.webp" alt="DddA edits barcoded DNA sequences in cells. Editing rates correlate across replicates (&rho; = 0.90) and with HepG2 ATAC-seq (&rho; = 0.58). Promoters show more editing than control sequences." width="1280" height="612">
+      <figcaption class="meta">Figure 1 from our preprint. Panel a shows the assay. The plots below compare replicates (b), sequence types (c), promoters with increasing numbers of substitutions (d), and varACCESS scores with ATAC-seq measurements (e).</figcaption>
     </figure>
     <div class="prose">
-      <p>Most genetic variants linked to human traits sit outside genes, where they are thought to act by changing how accessible the surrounding DNA is to the proteins that regulate transcription. A library of designed sequences is integrated into the genome, and a deaminase marks each sequence with cytosine edits at a rate set by its accessibility, so thousands of variants are measured together. In HepG2 cells it screened 7,499 sequences covering 3,413 variant pairs at 2,041 independent loci, tracked endogenous accessibility mapped by ATAC-seq, matched the reported direction of effect at 86% of liver chromatin accessibility QTLs, and agreed with published saturation mutagenesis for <i>LDLR</i> promoter variants (<span class="sym">&rho;</span> = 0.84). I designed and optimized the library and built the analysis pipeline for accessibility scoring, statistical testing, and benchmarking against existing assays.</p>
+      <p>For each variant, we give the two versions of the sequence different DNA barcodes. We pool the sequences and integrate them into the genome. An enzyme called DddA, a cytosine deaminase, edits the DNA more often where it&rsquo;s accessible.</p>
+      <p>We can read a sequence&rsquo;s barcode and its edits together. That lets us compare editing rates between the two versions and measure how the variant affects chromatin accessibility.</p>
+      <p>I designed and optimized the library and wrote the software we used to score accessibility, test for differences between variants, and compare our results with other assays.</p>
+      <h2>How well did it work?</h2>
+      <p>In HepG2 cells, we tested 7,499 sequences, including 3,413 variant pairs from 2,041 independent sites in the genome. Our scores correlated with ATAC-seq measurements of accessibility at the original sites.</p>
+      <p>We also compared our results with published measurements of genetic effects on chromatin accessibility in the liver. For 86% of those variants, we agreed on which version made the DNA more accessible. Our results for the <i>LDLR</i> promoter correlated with those from a published saturation mutagenesis study (<span class="sym">&rho;</span> = 0.84).</p>
     </div>
     <dl class="facts">
       <dt>Role</dt>
-      <dd>Library design, analysis pipeline, and benchmarking.</dd>
+      <dd>Library design, data analysis, and benchmarking</dd>
       <dt>Preprint</dt>
-      <dd><a href="https://doi.org/10.64898/2026.12.07.772032">10.64898/2026.12.07.772032</a></dd>
+      <dd><a href="https://doi.org/10.64898/2026.12.07.772032">Read on bioRxiv</a></dd>
       <dt>Code</dt>
-      <dd><a href="https://github.com/pinellolab/varACCESS">pinellolab/varACCESS</a>, and <a href="https://doi.org/10.5281/zenodo.24847409">Zenodo</a> for figure source data</dd>
+      <dd><a href="https://github.com/pinellolab/varACCESS">pinellolab/varACCESS</a></dd>
+      <dt>Data</dt>
+      <dd><a href="https://doi.org/10.5281/zenodo.24847409">Figure data on Zenodo</a></dd>
       <dt>Protocol</dt>
       <dd><a href="https://doi.org/10.17504/protocols.io.xygxmkx7dl8j/v1">protocols.io</a></dd>
       <dt>Citation</dt>

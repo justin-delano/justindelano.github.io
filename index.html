@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Justin Delano</title>
-  <meta name="description" content="Justin Delano is a PhD student in biomedical informatics at Harvard who develops pooled genomics assays for measuring the effects of genetic variants.">
+  <meta name="description" content="Justin Delano studies how genetic variants affect cells. He develops genomics assays, Bayesian models, and open-source software as a PhD student at Harvard.">
   <meta property="og:title" content="Justin Delano">
-  <meta property="og:description" content="PhD student in biomedical informatics at Harvard. Pooled genomics assays, Bayesian models, and open-source software.">
+  <meta property="og:description" content="I&rsquo;m a PhD student in biomedical informatics at Harvard. I study how changes in DNA affect cells and build open-source software.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://justindelano.com/">
   <meta property="og:image" content="https://justindelano.com/assets/images/portrait.webp">
@@ -43,15 +43,17 @@
     <div class="intro" id="top">
       <div class="intro-text">
         <h1>Jus<span class="edit"><span class="edit-to">t</span></span>in Delano</h1>
-        <p>I&rsquo;m a PhD student in biomedical informatics at Harvard, in <a href="https://pinellolab.mgh.harvard.edu/">Luca Pinello&rsquo;s lab</a> at Massachusetts General Hospital and the Broad Institute. I develop pooled genomics assays for measuring the effects of genetic variants, and the Bayesian models and software that analyze them.</p>
-        <p>Before Harvard I studied mathematics at Northeastern with <a href="https://www.ccs.neu.edu/home/radivojac/">Predrag Radivojac</a>, and modeled PARP inhibitor kinetics with <a href="https://i3.mgh.harvard.edu/faculty/dubach-matt/">Matt Dubach</a> at MGH. Outside the lab I maintain <a href="/software/playnite-achievements/">PlayniteAchievements</a> and build <a href="/software/greatbook/">Greatbook</a>.</p>
+        <p>I&rsquo;m a PhD student in biomedical informatics at Harvard. I design experiments that let us test thousands of genetic variants at once, then build Bayesian models to estimate what each variant does.</p>
+        <p>I work in <a href="https://pinellolab.mgh.harvard.edu/">Luca Pinello&rsquo;s lab</a> at Massachusetts General Hospital (MGH) and the Broad Institute. My current projects focus on protein interactions and chromatin accessibility.</p>
+        <p>I studied math at Northeastern with <a href="https://www.ccs.neu.edu/home/radivojac/">Predrag Radivojac</a> and modeled drug binding at MGH with <a href="https://i3.mgh.harvard.edu/faculty/dubach-matt/">Matt Dubach</a>.</p>
+        <p>Outside the lab, I maintain <a href="/software/playnite-achievements/">PlayniteAchievements</a> and build <a href="/software/greatbook/">Greatbook</a> with K&ndash;&NoBreak;12 teachers.</p>
       </div>
       <img class="portrait" src="/assets/images/portrait.webp" alt="Justin Delano" width="640" height="601">
     </div>
 
     <figure class="track" id="track" hidden>
       <div class="track-scroll"></div>
-      <figcaption class="track-readout meta">2018 to now, drawn as a genome browser track. Circles are papers, diamonds are talks. Each mark links to its entry.</figcaption>
+      <figcaption class="track-readout meta">Circles mark papers and diamonds mark talks. Select a bar or symbol to jump to the details.</figcaption>
     </figure>
 
     <section class="section" id="research">
@@ -60,53 +62,53 @@
         <li id="ppi-recorder">
           <h3><a href="/research/ppi-recorder/">PPI Recorder</a></h3>
           <span class="meta">Under review</span>
-          <p>Pooled measurement of protein&ndash;protein interactions through proximity-dependent RNA editing, across coding variants, drug treatments, and mammalian cell types.</p>
+          <p>We use RNA editing to measure how mutations and drugs affect interactions between proteins.</p>
           <p class="meta"><span class="me">Delano J</span>*, Cann P*, Rey NA*, Yu T, Long M, Vidhun T, Zhao J, Cassa CA, Pinello L, Sherwood RI.</p>
         </li>
         <li id="varaccess">
           <h3><a href="/research/varaccess/">varACCESS</a></h3>
           <span class="meta">bioRxiv 2026</span>
-          <p>Pooled measurement of variant effects on chromatin accessibility, recorded as deaminase edits at the native locus.</p>
+          <p>In a single pooled experiment, we measured how thousands of genetic variants affect chromatin accessibility.</p>
           <p class="meta"><span class="me">Delano J</span>, Rosin J, Gibbs E, Jalbert-Ross J, Yu T, Zhao J, Lettre G, Pinello L, Sherwood RI. <a href="https://doi.org/10.64898/2026.12.07.772032">Preprint</a>, <a href="https://github.com/pinellolab/varACCESS">code</a>.</p>
         </li>
         <li id="crispr-agent">
           <h3><a href="/research/crispr-agent/">CRISPR-Agent</a></h3>
           <span class="meta">In progress</span>
-          <p>Agent-based design of therapeutic CRISPR editing strategies for disease-associated genetic variants, across six editing modalities.</p>
-          <p class="meta">Co-lead. Backend architecture and the interface.</p>
+          <p>CRISPR-Agent checks which of six editing approaches fit the DNA sequence around a disease-associated variant.</p>
+          <p class="meta">I co-led the project, designed the backend, and built the interface.</p>
         </li>
         <li id="crispr-clear">
           <h3><a href="/research/crispr-clear/">CRISPR-CLEAR</a></h3>
           <span class="meta">Nature Communications 2026</span>
-          <p>Nucleotide-resolution mapping of regulatory elements by sequencing the edited alleles from a tiled base editing screen.</p>
+          <p>By sequencing edited DNA, we pinpointed individual bases that control how much CD19 a leukemia cell makes.</p>
           <p class="meta">Becerra B*, Wittibschlager S*, Patel ZM*, Kutschat AP&dagger;, <span class="me">Delano J</span>&dagger;, et al. <a href="https://doi.org/10.1038/s41467-026-69918-8">Paper</a>.</p>
         </li>
         <li id="pammla">
           <h3><a href="/research/pammla/">PAMmla</a></h3>
           <span class="meta">Nature 2025</span>
-          <p>Machine learning prediction of Cas9 PAM preference across 64 million engineered variants, with a public web interface.</p>
+          <p>PAMmla predicts which short DNA sequences, called PAMs, each of 64 million engineered Cas9 variants can recognize.</p>
           <p class="meta">Silverstein RA, Kim N&dagger;, Kroell AS&dagger;, Walton RT, <span class="me">Delano J</span>, et al. <a href="https://doi.org/10.1038/s41586-025-09021-y">Paper</a>, <a href="https://pammla.streamlit.app/">web tool</a>.</p>
         </li>
         <li id="parp-trapping">
           <h3><a href="/research/parp-trapping/">PARP trapping kinetics</a></h3>
           <span class="meta">Cell Chemical Biology 2024</span>
-          <p>PARP inhibitor trapping potency is set by the drug&rsquo;s dissociation rate constant, not by a stabilized PARP1&ndash;DNA complex.</p>
+          <p>We found that the longer a drug stays bound to PARP1, the more strongly it traps the enzyme at sites of DNA damage.</p>
           <p class="meta">Gopal AA*, Fernandez B*, <span class="me">Delano J</span>*, Weissleder R, Dubach JM. <a href="https://doi.org/10.1016/j.chembiol.2023.12.019">Paper</a>, <a href="https://github.com/dubachLab/parpTrapping/">code</a>.</p>
         </li>
         <li id="class-priors">
           <h3>Class prior estimation with biased positives</h3>
           <span class="meta">AAAI 2020</span>
-          <p>Estimating class priors when the labeled positives are a biased sample of the positive class.</p>
+          <p>We estimated the fraction of positive cases in a dataset when some positives are more likely to be labeled than others.</p>
           <p class="meta">Jain S, <span class="me">Delano J</span>, Sharma H, Radivojac P. <a href="https://doi.org/10.1609/aaai.v34i04.5848">Paper</a>.</p>
         </li>
         <li id="citation-impact">
-          <h3>Citation impact of the computational biology conferences</h3>
+          <h3>Citation impact of computational biology conferences</h3>
           <span class="meta">Bioinformatics 2020</span>
-          <p>Citation-based comparison of the long-term impact of five computational biology venues.</p>
+          <p>We compared how often papers from five computational biology conferences were cited in the years after publication.</p>
           <p class="meta">Naidu JS, <span class="me">Delano JD</span>, Mathews S, Radivojac P. <a href="https://doi.org/10.1093/bioinformatics/btaa071">Paper</a>.</p>
         </li>
       </ul>
-      <p class="more meta">* and &dagger; mark equal contribution.</p>
+      <p class="more meta">Authors with the same symbol (* or &dagger;) contributed equally.</p>
     </section>
 
     <section class="section" id="software">
@@ -115,20 +117,20 @@
         <li id="playnite-achievements">
           <h3><a href="/software/playnite-achievements/">PlayniteAchievements</a></h3>
           <span class="meta"><span data-gh="stars" data-repo="justin-delano/PlayniteAchievements">120</span> stars, <span data-gh="downloads" data-repo="justin-delano/PlayniteAchievements">120,000+</span> downloads</span>
-          <p>An extension for the Playnite game library manager that pulls achievements from every platform a player uses into one place.</p>
-          <p class="meta">C# and the Playnite SDK. <a href="https://github.com/justin-delano/PlayniteAchievements">Source</a>.</p>
+          <p>A Playnite extension that tracks achievements from more than 15 sources, including Steam, GOG, and Xbox.</p>
+          <p class="meta">C# and the Playnite SDK. <a href="https://github.com/justin-delano/PlayniteAchievements">Source code</a>.</p>
         </li>
         <li id="greatbook">
           <h3><a href="/software/greatbook/">Greatbook</a></h3>
           <span class="meta">2026 to present</span>
-          <p>A gradebook for K&ndash;&NoBreak;12 teachers that keeps every score on the teacher&rsquo;s own computer.</p>
-          <p class="meta">React, TypeScript, Tauri. <a href="https://doublespaced.app/greatbook/">doublespaced.app/greatbook</a>, <a href="https://github.com/doublespacedapp/greatbook">source</a>.</p>
+          <p>Teachers can grade by learning standard, points, or percentages and keep the entire gradebook on their computer.</p>
+          <p class="meta">React, TypeScript, and Tauri. <a href="https://doublespaced.app/greatbook/">Website</a>, <a href="https://github.com/doublespacedapp/greatbook">source code</a>.</p>
         </li>
         <li id="jdgenometracks">
           <h3><a href="/software/jdgenometracks/">jdgenometracks</a></h3>
           <span class="meta">2024</span>
-          <p>A Python package for plotting genomic tracks with Plotly or Matplotlib from one set of track definitions.</p>
-          <p class="meta">Python. <a href="https://pypi.org/project/jdgenometracks/">PyPI</a>, <a href="https://github.com/justin-delano/jdgenometracks">source</a>.</p>
+          <p>Define your genomic tracks once in Python, then explore them in Plotly or make a figure for a paper with Matplotlib.</p>
+          <p class="meta"><a href="https://pypi.org/project/jdgenometracks/">PyPI</a>, <a href="https://github.com/justin-delano/jdgenometracks">source code</a>.</p>
         </li>
       </ul>
     </section>
@@ -145,7 +147,7 @@
           <h3>Intelligent Systems for Molecular Biology (ISMB), Variant Interpretation track</h3>
           <span class="meta">July 2026</span>
           <p>A massively parallel system to decode genetic variant impacts on protein interactions.</p>
-          <p class="meta">First place, best oral presentation.</p>
+          <p class="meta">First place for best oral presentation.</p>
         </li>
       </ul>
     </section>
@@ -156,7 +158,7 @@
         <li>
           <h3>PhD, Biomedical Informatics</h3>
           <span class="meta">Expected May 2027</span>
-          <p>Harvard University. Advisor: Luca Pinello.</p>
+          <p>Harvard University, advised by Luca Pinello.</p>
         </li>
         <li>
           <h3>MS, Applied Mathematics</h3>

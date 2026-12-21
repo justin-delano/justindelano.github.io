@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Greatbook &ndash; Justin Delano</title>
-  <meta name="description" content="Greatbook is a gradebook for K-12 teachers that keeps every score on the teacher's own computer.">
+  <meta name="description" content="Greatbook is an offline gradebook for K&ndash;12 teachers. Grade by standard, points, or percentage and save your gradebook on your computer.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/software/greatbook/">
@@ -32,21 +32,23 @@
     <div class="page-head">
       <p class="crumb"><a href="/#software">Software</a></p>
       <h1>Greatbook</h1>
-      <p class="statement">A gradebook for K&ndash;&NoBreak;12 teachers that keeps every score on the teacher&rsquo;s own computer.</p>
-      <p class="meta">2026 to present. Desktop app for Windows and macOS, and an installable web app for Chromebooks.</p>
+      <p class="statement">I&rsquo;m building Greatbook with K&ndash;&NoBreak;12 teachers and specialists. It works offline and saves your gradebook as a file on your computer.</p>
+      <p class="meta">2026 to present. Available for Windows, macOS, and Chromebooks.</p>
     </div>
 
     <figure class="figure">
-      <img src="/assets/images/greatbook-grid.webp" alt="The Greatbook grade grid: students in rows, assignments in columns, each assignment tagged with a learning standard." width="1800" height="1013">
-      <figcaption class="meta">The grade grid. Each assignment carries the standard it assesses.</figcaption>
+      <img src="/assets/images/greatbook-grid.webp" alt="Fourth-grade class roster with a row per student, a column per assignment, and missing work highlighted in red." width="1800" height="1013">
+      <figcaption class="meta">The reading logs from weeks 1 and 5 cover the same standard, RL.4.1. You can see it under each assignment title.</figcaption>
     </figure>
 
     <div class="prose">
-      <p>I build it with teachers and specialists. It covers standards-based grading alongside points and percentages, benchmark assessments, behavior tracking, family contact logs, scheduling, and lesson planning, with report cards and trend charts generated from the same data.</p>
-      <h2>How it is built</h2>
-      <p>One React and TypeScript codebase ships two ways: a Tauri desktop app with a signed installer and auto-updates, and an installable web app for Chromebooks. It works offline. The gradebook is a file the teacher owns, validated on load and migrated forward by version, and the free app has no server and no account. Sync between machines goes through the teacher&rsquo;s own Google Drive, reconciling two copies against their common ancestor and stopping to ask when the same gradebook changed in both places.</p>
-      <h2>Privacy</h2>
-      <p>Student information stays on the teacher&rsquo;s computer and, if they turn it on, in their own Google Drive. The source is public so that anyone can verify this.</p>
+      <p>You can grade by learning standard, use points and percentages, or combine the two. When it&rsquo;s time for a family conference, you can pull up a student&rsquo;s progress chart, check benchmark scores, and look back at your notes from previous conversations.</p>
+      <p>Teachers also use Greatbook to track behavior, plan lessons, manage schedules, and prepare report cards.</p>
+      <h2>Where student data goes</h2>
+      <p>The free app works without an account. Your student data stays on your computer unless you turn on sync, which uses your own Google Drive.</p>
+      <p>If you edit a gradebook on two computers, Greatbook compares both files with the last version they shared. When both copies have changed, it asks you how to resolve the differences.</p>
+      <h2>How I built it</h2>
+      <p>The desktop and web apps share the same React and TypeScript code. I use Tauri to package the Windows and macOS versions with signed installers and automatic updates. On Chromebooks, teachers can install the web app. Both versions check the file when you open it and update older gradebooks to the current format.</p>
     </div>
 
     <dl class="facts">
@@ -55,7 +57,7 @@
       <dt>Built with</dt>
       <dd>React, TypeScript, Vite, Tauri (Rust), Cloudflare Workers</dd>
       <dt>Links</dt>
-      <dd><a href="https://doublespaced.app/greatbook/">doublespaced.app/greatbook</a>, <a href="https://doublespaced.app/greatbook/guide.html">guide</a>, <a href="https://github.com/doublespacedapp/greatbook">source</a></dd>
+      <dd><a href="https://doublespaced.app/greatbook/">Greatbook</a>, <a href="https://doublespaced.app/greatbook/guide.html">teacher guide</a>, <a href="https://github.com/doublespacedapp/greatbook">source code</a></dd>
     </dl>
 
   </main>
