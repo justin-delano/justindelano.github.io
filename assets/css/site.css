@@ -768,6 +768,12 @@ code {
   margin: 0;
 }
 
+/* On the homepage the list runs the width of its section, like the rows. */
+.section .facts {
+  margin-top: 0;
+  max-width: none;
+}
+
 /* ---------- Timeline track ---------- */
 
 .track {
