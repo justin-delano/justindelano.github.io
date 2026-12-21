@@ -697,13 +697,26 @@ code {
 }
 
 .track-scroll {
+  display: flex;
   overflow-x: auto;
   overflow-y: hidden;
+  /* Keep a focused link clear of the pinned track names. */
+  scroll-padding-left: 68px;
 }
 
 .track svg {
   display: block;
+  flex: none;
   font-family: var(--sans);
+}
+
+.track .t-names {
+  position: sticky;
+  left: 0;
+}
+
+.t-names-bg {
+  fill: var(--paper);
 }
 
 .track figcaption {
