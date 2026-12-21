@@ -100,7 +100,11 @@
   const EXON_H = 9;
   const POINT = 6;        // length of the pointed end of a bar
   const GENE_ROW_H = 31;  // box, gap, label, gap
-  const MARK_ROW_H = 30;
+  const MARK_ROW_H = 38;
+  const PAPER_RISE = 22;  // from the baseline of the marks row up to a paper
+  const TALK_RISE = 10;   // talks sit lower, so the two kinds stay apart
+  const CROWD = 12;       // closer than this to the last mark of its kind, a mark steps up
+  const STEP = 6;
   const TRACK_GAP = 8;
   const CHAR_W = 6.1;     // rough advance of the 11px label face
   const LABEL_RISE = 11;  // from the top of a label box down to its baseline
@@ -176,6 +180,7 @@
         const rowH = isMarks ? MARK_ROW_H : GENE_ROW_H + (row[0].kind === "gene" ? 17 : 0);
 
         const items = isMarks ? row.slice().sort((a, b) => a.at - b.at) : row;
+        const lastOf = {};  // for each kind of mark, where the last one sits
         items.forEach(function (f, i) {
           if (f.kind === "gene") {
             const mid = y + EXON_H / 2;
@@ -222,7 +227,10 @@
           } else {
             const cx = r(x(f.at));
             const base = y + rowH - 6;
-            const headY = y + 7;
+            const prev = lastOf[f.kind];
+            const stepped = !!prev && !prev.stepped && cx - prev.cx < CROWD;
+            lastOf[f.kind] = { cx: cx, stepped: stepped };
+            const headY = base - (f.kind === "diamond" ? TALK_RISE : PAPER_RISE) - (stepped ? STEP : 0);
             let head;
             if (f.kind === "diamond") {
               head = '<path class="t-head" d="M' + cx + " " + (headY - 5.5) + "l5.5 5.5l-5.5 5.5l-5.5 -5.5z" + '"/>';
@@ -235,7 +243,7 @@
             const left = i === 0 ? cx - 12 : Math.max(cx - 12, r(x((items[i - 1].at + f.at) / 2)));
             const right = i === items.length - 1 ? cx + 12 : Math.min(cx + 12, r(x((f.at + items[i + 1].at) / 2)));
             const inner =
-              '<rect class="t-hit" x="' + left + '" y="' + y + '" width="' + r(right - left) + '" height="24"/>' +
+              '<rect class="t-hit" x="' + left + '" y="' + y + '" width="' + r(right - left) + '" height="' + (rowH - 6) + '"/>' +
               '<g class="' + markCls + '"><line class="t-stem" x1="' + cx + '" y1="' + base + '" x2="' + cx + '" y2="' + (headY + 4.5) + '"/>' + head + "</g>";
             body.push(link(f, key++, inner));
           }
