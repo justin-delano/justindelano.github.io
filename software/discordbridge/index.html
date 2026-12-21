@@ -33,27 +33,20 @@
     <div class="page-head">
       <p class="crumb"><a href="/#software">Software</a></p>
       <h1>DiscordBridge</h1>
-      <p class="statement">I built DiscordBridge so you can check who&rsquo;s online, reply to a message, or join a voice channel right from your Playnite game library.</p>
-      <p class="meta">First released December 21, 2026. <span data-gh="downloads" data-repo="justin-delano/DiscordBridge">7</span> downloads on GitHub. <a href="#install">Installation instructions</a></p>
+      <p class="statement">I built DiscordBridge so players can chat and join voice calls without switching away from their Playnite game library.</p>
+      <p class="meta">First released December 21, 2026. <span data-gh="downloads" data-repo="justin-delano/DiscordBridge">7</span> downloads on GitHub.</p>
     </div>
 
     <figure class="figure">
       <a href="/assets/images/discordbridge-playnite.png">
         <img src="/assets/images/discordbridge-playnite.png" alt="A Discord conversation inside Playnite, with servers and channels on the left and the member list on the right." width="2196" height="1279">
       </a>
-      <figcaption class="meta">The Discord button in Playnite&rsquo;s sidebar opens your servers and direct messages. <a href="/assets/images/discordbridge-playnite.png">View the full screenshot</a></figcaption>
+      <figcaption class="meta">A Discord channel in Playnite&rsquo;s desktop view. <a href="/assets/images/discordbridge-playnite.png">View the full screenshot</a></figcaption>
     </figure>
 
     <div class="prose">
-      <p>If you&rsquo;re already signed in to the Discord desktop app, you can leave it minimized. Playnite will show you when someone sends a DM, mentions you, or calls. You can answer the call, mute your mic, and share your screen from there.</p>
-
-      <h2>How it works</h2>
-      <p>DiscordBridge uses the Windows accessibility interface to read and control the Discord desktop app. You can also sign in to Discord on the web through an embedded browser called WebView2. In web mode, you can close the desktop app entirely.</p>
-      <p>I built the controls so theme authors can use them individually. A Fullscreen theme might show just an unread message count and a mute button next to your games. A Desktop theme can put a whole conversation beside your library.</p>
-
-      <h2 id="install">Installing DiscordBridge</h2>
-      <p>Discord <a href="https://support.discord.com/hc/en-us/articles/115002192352-Automated-User-Accounts-Self-Bots">prohibits automating user accounts</a>. DiscordBridge acts when you use its controls, but there&rsquo;s still some risk to your account. The <a href="https://github.com/justin-delano/DiscordBridge/wiki/How-It-Works">project wiki</a> explains why.</p>
-      <p>Download the <code>.pext</code> file from the <a href="https://github.com/justin-delano/DiscordBridge/releases/latest">latest release</a> and drag it onto the Playnite 10 window. Then select Discord in the sidebar.</p>
+      <p>A fullscreen theme might only have room for an unread message count and a mute button. A desktop theme can fit a whole conversation next to the game library. I built each control separately so theme authors can choose which pieces to use and where to put them.</p>
+      <p>Behind those controls, DiscordBridge works with two versions of Discord. It communicates with the desktop app through the Windows accessibility interface and runs the web client in an embedded browser using WebView2.</p>
     </div>
 
     <dl class="facts">
@@ -63,8 +56,8 @@
       <dd>C#, the Playnite SDK, and WebView2</dd>
       <dt>License</dt>
       <dd>MIT</dd>
-      <dt>Links</dt>
-      <dd><a href="https://github.com/justin-delano/DiscordBridge">Source code</a>, <a href="https://github.com/justin-delano/DiscordBridge/wiki/First-Setup">setup guide</a>, <a href="https://github.com/justin-delano/DiscordBridge/blob/main/THEME-GUIDE.md">theme guide</a></dd>
+      <dt>Code</dt>
+      <dd><a href="https://github.com/justin-delano/DiscordBridge">DiscordBridge on GitHub</a></dd>
     </dl>
 
   </main>
