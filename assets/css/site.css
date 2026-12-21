@@ -388,6 +388,11 @@ code {
   line-height: 1.42;
 }
 
+/* The rest of the bio, below the timeline. */
+.intro-more {
+  max-width: var(--measure);
+}
+
 .portrait {
   width: 10.5rem;
   height: 10.5rem;
