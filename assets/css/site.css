@@ -386,6 +386,7 @@ code {
 .intro-text p:first-of-type {
   font-size: 1.45rem;
   line-height: 1.42;
+  text-wrap: balance;
 }
 
 /* The rest of the bio, below the timeline. */
@@ -393,7 +394,6 @@ code {
   max-width: var(--measure);
 }
 
-.intro-text p,
 .intro-more p {
   text-wrap: pretty;
 }
