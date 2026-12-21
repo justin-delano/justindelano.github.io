@@ -328,8 +328,16 @@ code {
 }
 
 @media (max-width: 56rem) {
+  /* The name and the contact icons share the first line. */
   .layout {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+  }
+
+  .layout > main,
+  .sidebar nav,
+  .sidebar-marks {
+    grid-column: 1 / -1;
   }
 
   .sidebar {
@@ -345,11 +353,14 @@ code {
     padding-top: 1.75rem;
   }
 
+  /* Centered on the name, without making its line taller. */
   .sidebar-contact {
-    margin-bottom: 0.5rem;
+    align-self: end;
+    margin: 0 -0.45rem calc((0.95rem * 1.35 - 2.125rem) / 2) 0;
   }
 
   .sidebar nav {
+    margin-top: 0.9rem;
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.4rem 1.4rem;
