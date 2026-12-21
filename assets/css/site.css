@@ -393,6 +393,11 @@ code {
   max-width: var(--measure);
 }
 
+.intro-text p,
+.intro-more p {
+  text-wrap: pretty;
+}
+
 .portrait {
   width: 10.5rem;
   height: 10.5rem;
