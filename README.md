@@ -38,5 +38,5 @@ To put it on the timeline, add one entry to the matching track in `assets/js/tra
 
 There are no section index pages. `index.html` is the only overview.
 
-Colours, type, and spacing are CSS custom properties at the top of `assets/css/site.css`.
+Colors, type, and spacing are CSS custom properties at the top of `assets/css/site.css`.
 Light and dark values are set there; the site follows the reader's system setting and has no theme switch.
