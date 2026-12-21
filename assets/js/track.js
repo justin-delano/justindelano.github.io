@@ -93,6 +93,7 @@
   const DOMAIN = [firstYear, Math.max(lastYear + 0.5, latest)];
 
   const LEFT = 68;        // width of the column of track names
+  const NAMES_W = LEFT - 1; // the pinned column stops short of the first tick
   const RIGHT = 10;
   const MIN_WIDTH = Math.max(680, LEFT + RIGHT + Math.ceil(63 * (DOMAIN[1] - DOMAIN[0])));
   const RULER_H = 30;
@@ -145,6 +146,7 @@
 
     let y = RULER_H + 6;
     const body = [];
+    const names = [];
 
     TRACKS.forEach(function (track) {
       const top = y;
@@ -221,15 +223,21 @@
         y += rowH;
       });
       body.push("</g>");
-      out.push('<text class="t-name" x="0" y="' + (top + 9) + '">' + esc(track.name) + "</text>");
+      names.push('<text class="t-name" x="0" y="' + (top + 9) + '">' + esc(track.name) + "</text>");
       y += TRACK_GAP;
     });
 
     const H = y;
 
+    // The track names sit in their own drawing, which stays at the left edge
+    // while the strip scrolls underneath it.
     scroll.innerHTML =
-      '<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Education, affiliations, papers, talks, and posters from ' + firstYear + ' to ' + lastYear + '" width="' + W + '" height="' + H +
-      '" viewBox="0 0 ' + W + " " + H + '">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" class="t-names" width="' + NAMES_W + '" height="' + H +
+      '" viewBox="0 0 ' + NAMES_W + " " + H + '">' +
+      '<rect class="t-names-bg" width="' + NAMES_W + '" height="' + H + '"/>' + names.join("") +
+      "</svg>" +
+      '<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Education, affiliations, papers, talks, and posters from ' + firstYear + ' to ' + lastYear + '" width="' + (W - NAMES_W) + '" height="' + H +
+      '" viewBox="' + NAMES_W + " 0 " + (W - NAMES_W) + " " + H + '">' +
       out.join("") + body.join("") +
       '<rect class="t-cover" x="' + LEFT + '" y="' + RULER_H + '" width="' + (W - LEFT) + '" height="' + (H - RULER_H) + '" pointer-events="none"/>' +
       "</svg>";
