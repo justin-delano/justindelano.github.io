@@ -662,11 +662,12 @@ code {
 
 .page-head .meta {
   margin-top: 1rem;
+  margin-bottom: 0;
 }
 
 /* The role line sits directly under the venue and date. */
 .page-head .role {
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
 }
 
 .page-head .role span {
