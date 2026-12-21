@@ -186,7 +186,9 @@ code {
   position: sticky;
   top: 0;
   align-self: start;
-  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
   overflow-y: auto;
   padding-block: 2.25rem 2rem;
   font: 400 0.95rem/1.35 var(--sans);
@@ -205,7 +207,6 @@ code {
 .sidebar-name {
   display: block;
   font-weight: 600;
-  margin-bottom: 1.5rem;
 }
 
 .sidebar nav {
@@ -235,6 +236,32 @@ code {
 
 .sidebar-out {
   margin-top: 0.6rem;
+}
+
+.sidebar-contact {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.35rem 0 1rem -0.45rem;
+}
+
+.sidebar-contact a {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  color: var(--ink-soft);
+}
+
+.sidebar-contact a:is(:hover, :focus-visible) {
+  color: var(--link);
+}
+
+.sidebar-marks {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 2rem;
 }
 
 .site-footer {
@@ -290,21 +317,24 @@ code {
   }
 
   .sidebar {
-    position: static;
-    max-height: none;
-    padding-block: 1.75rem 0;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 1.25rem;
+    /* Let the navigation and the marks sit on opposite sides of main. */
+    display: contents;
   }
 
   .sidebar-name {
-    margin-bottom: 0.9rem;
+    margin-top: 1.75rem;
+  }
+
+  .sidebar-contact {
+    margin-bottom: 0.5rem;
   }
 
   .sidebar nav {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.4rem 1.4rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
   }
 
   .sidebar nav a {
@@ -320,6 +350,15 @@ code {
 
   .sidebar-out {
     margin-top: 0;
+  }
+
+  .layout .site-footer {
+    padding-bottom: 1.25rem;
+  }
+
+  .sidebar-marks {
+    order: 1;
+    padding-block: 0 2.5rem;
   }
 }
 
@@ -662,9 +701,29 @@ code {
   font-family: var(--sans);
 }
 
-.track-readout {
-  margin-top: 0.5rem;
-  min-height: 1.3em;
+.track figcaption {
+  margin-top: 0.125rem;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.track-legend {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.5rem, 3vw, 1rem);
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.track-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.track-readout:not(:empty) + .track-legend {
+  display: none;
 }
 
 .t-axis,
@@ -691,12 +750,6 @@ code {
 .t-label {
   fill: var(--ink);
   font-size: 11px;
-}
-
-.t-today {
-  stroke: var(--ink-soft);
-  stroke-width: 1;
-  stroke-dasharray: 2 3;
 }
 
 .t-intron {

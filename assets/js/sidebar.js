@@ -1,8 +1,19 @@
-// Marks the sidebar link for whichever section the reader is in.
-// Without this the links still work; they just never highlight.
+// Contact shortcuts and section highlighting.
 
 (function () {
   "use strict";
+
+  // Assemble both email links from the readable, no-script fallback.
+  const email = document.getElementById("contact-email");
+  const shortcut = document.getElementById("email-shortcut");
+  if (email && shortcut) {
+    const address = email.textContent.replace(" [at] ", "@").replaceAll(" [dot] ", ".");
+    const link = document.createElement("a");
+    link.href = "mailto:" + address;
+    link.textContent = address;
+    shortcut.href = link.href;
+    email.replaceChildren(link);
+  }
 
   const links = Array.prototype.slice.call(
     document.querySelectorAll('.sidebar nav a[href^="#"]')

@@ -27,14 +27,31 @@
   <!-- sidebar: jump links for this page -->
   <aside class="sidebar">
     <a class="sidebar-name" href="#top">Justin Delano</a>
+    <!-- Bootstrap Icons, MIT license in assets/images/bootstrap-icons-LICENSE.txt -->
+    <div class="sidebar-contact" role="group" aria-label="Contact links">
+      <a id="email-shortcut" href="#contact" aria-label="Email Justin Delano" title="Email">
+        <svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg>
+      </a>
+      <a href="https://github.com/justin-delano" aria-label="GitHub" title="GitHub">
+        <svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/justin-delano" aria-label="LinkedIn" title="LinkedIn">
+        <svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+      </a>
+    </div>
     <nav aria-label="On this page">
       <a href="#research">Research</a>
       <a href="#software">Software</a>
-      <a href="#talks">Talks</a>
+      <a href="#talks">Talks and posters</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
       <a class="sidebar-out" href="/files/pdf/JustinDelanoCV.pdf">CV (PDF)</a>
     </nav>
+    <div class="sidebar-marks" role="group" aria-label="Affiliations">
+      <img src="/assets/images/hms.ico" width="40" height="40" alt="Harvard Medical School" title="Harvard Medical School">
+      <img src="/assets/images/mgh.webp" width="40" height="40" alt="Massachusetts General Hospital" title="Massachusetts General Hospital">
+      <img src="/assets/images/broad.ico" width="33" height="34" alt="Broad Institute" title="Broad Institute">
+    </div>
   </aside>
   <!-- /sidebar -->
 
@@ -43,17 +60,24 @@
     <div class="intro" id="top">
       <div class="intro-text">
         <h1>Jus<span class="edit"><span class="edit-to">t</span></span>in Delano</h1>
-        <p>I&rsquo;m a PhD student in biomedical informatics at Harvard. I design experiments that let us test thousands of genetic variants at once, then build Bayesian models to estimate what each variant does.</p>
-        <p>I work in <a href="https://pinellolab.mgh.harvard.edu/">Luca Pinello&rsquo;s lab</a> at Massachusetts General Hospital (MGH) and the Broad Institute. My current projects focus on protein interactions and chromatin accessibility.</p>
-        <p>I studied math at Northeastern with <a href="https://www.ccs.neu.edu/home/radivojac/">Predrag Radivojac</a> and modeled drug binding at MGH with <a href="https://i3.mgh.harvard.edu/faculty/dubach-matt/">Matt Dubach</a>.</p>
-        <p>Outside the lab, I build two Playnite extensions, <a href="/software/playnite-achievements/">PlayniteAchievements</a> and <a href="/software/discordbridge/">DiscordBridge</a>. I also work with K&ndash;&NoBreak;12 teachers on <a href="/software/greatbook/">Greatbook</a>.</p>
+        <p>I&rsquo;m a computational biologist and PhD student in biomedical informatics at Harvard University. I develop high-throughput genomics assays and Bayesian models to study how genetic variants affect cells.</p>
+        <p>I work in <a href="https://pinellolab.mgh.harvard.edu/">Luca Pinello&rsquo;s lab</a> at Harvard Medical School (HMS), Massachusetts General Hospital (MGH), and the Broad Institute. I use cutting-edge reporter assays and interpretable machine learning models to study how genetic variants affect protein interactions and chromatin accessibility. I share our methods through open-source software and interactive visualizations.</p>
+        <p>I earned a BS in mathematics and an MS in applied mathematics at Northeastern University. While there, I studied machine learning and genetic variant interpretation in <a href="https://www.ccs.neu.edu/home/radivojac/">Predrag Radivojac&rsquo;s lab</a>. I also worked with <a href="https://i3.mgh.harvard.edu/faculty/dubach-matt/">Matt Dubach</a> at MGH, where we built kinetic models to study how certain cancer drugs trap the enzyme PARP1 on damaged DNA.</p>
+        <p>Outside the lab, I enjoy building <a href="#software">open-source extensions</a> for Playnite, a game library manager. I also work with K&ndash;&NoBreak;12 teachers on <a href="/software/greatbook/">Greatbook</a>, an all-in-one classroom operations dashboard.</p>
       </div>
       <img class="portrait" src="/assets/images/portrait.webp" alt="Justin Delano" width="640" height="601">
     </div>
 
     <figure class="track" id="track" hidden>
       <div class="track-scroll"></div>
-      <figcaption class="track-readout meta">Circles mark papers and diamonds mark talks. Select a bar or symbol to jump to the details.</figcaption>
+      <figcaption class="meta">
+        <span class="track-readout"></span>
+        <span class="track-legend">
+          <span><svg class="t-papers" width="12" height="12" aria-hidden="true"><circle class="t-head" cx="6" cy="6" r="4.5"/></svg>Paper</span>
+          <span><svg class="t-papers" width="12" height="12" aria-hidden="true"><circle class="t-head t-head-open" cx="6" cy="6" r="4.5"/></svg>Preprint</span>
+          <span><svg class="t-talks" width="14" height="14" aria-hidden="true"><path class="t-head" d="M7 1.5 12.5 7 7 12.5 1.5 7Z"/></svg>Talk or poster</span>
+        </span>
+      </figcaption>
     </figure>
 
     <section class="section" id="research">
@@ -63,7 +87,7 @@
           <h3><a href="/research/ppi-recorder/">PPI Recorder</a></h3>
           <span class="meta">Under review</span>
           <p>We use RNA editing to measure how mutations and drugs affect interactions between proteins.</p>
-          <p class="meta"><span class="me">Delano J</span>*, Cann P*, Rey NA*, Yu T, Long M, Vidhun T, Zhao J, Cassa CA, Pinello L, Sherwood RI.</p>
+          <p class="meta"><span class="me">Delano J</span>*, Cann P*, Rey NA*, Yu T, Long M, Vidhun T, Zhao J, Cassa CA, Pinello L, Sherwood RI. <a href="https://github.com/pinellolab/PyroPPI">Code</a>.</p>
         </li>
         <li id="varaccess">
           <h3><a href="/research/varaccess/">varACCESS</a></h3>
@@ -142,18 +166,33 @@
     </section>
 
     <section class="section" id="talks">
-      <h2>Talks</h2>
+      <h2>Talks and posters</h2>
       <ul class="rows">
         <li id="talk-necb-2026">
           <h3>New England Computational Biology Symposium</h3>
-          <span class="meta">October 2026</span>
+          <span class="meta">Talk &middot; October 2026</span>
           <p>A massively parallel system to decode genetic variant impacts on protein interactions.</p>
         </li>
         <li id="talk-ismb-2026">
           <h3>Intelligent Systems for Molecular Biology (ISMB), Variant Interpretation track</h3>
-          <span class="meta">July 2026</span>
+          <span class="meta">Talk &middot; July 2026</span>
           <p>A massively parallel system to decode genetic variant impacts on protein interactions.</p>
           <p class="meta">First place for best oral presentation.</p>
+        </li>
+        <li id="talk-nlm-2023">
+          <h3>National Library of Medicine (NLM) T15 Training Conference</h3>
+          <span class="meta">Poster &middot; 2023</span>
+          <p>Early work on <a href="/research/ppi-recorder/">PPI Recorder</a>, a method that uses RNA editing to measure protein interactions.</p>
+        </li>
+        <li id="talk-ismb-2020">
+          <h3>International Conference on Intelligent Systems for Molecular Biology (ISMB)</h3>
+          <span class="meta">Virtual poster &middot; July 13&ndash;16, 2020</span>
+          <p>An examination of citation-based impact of the computational biology conferences.</p>
+        </li>
+        <li id="talk-cagi-2019">
+          <h3>Critical Assessment of Genome Interpretation (CAGI*) Workshop</h3>
+          <span class="meta">Talk and poster &middot; December 6&ndash;8, 2019</span>
+          <p>The impact of missense human variation on post-translational modifications in proteins.</p>
         </li>
       </ul>
     </section>
@@ -182,7 +221,7 @@
     <section class="section" id="contact">
       <h2>Contact</h2>
       <ul class="plain">
-        <li><a href="mailto:jdelano@g.harvard.edu">jdelano@g.harvard.edu</a></li>
+        <li id="contact-email">jdelano [at] g [dot] harvard [dot] edu</li>
         <li><a href="https://github.com/justin-delano">github.com/justin-delano</a></li>
         <li><a href="https://www.linkedin.com/in/justin-delano">linkedin.com/in/justin-delano</a></li>
         <li><a href="/files/pdf/JustinDelanoCV.pdf">CV (PDF)</a></li>

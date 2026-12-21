@@ -9,7 +9,6 @@
   const figure = document.getElementById("track");
   if (!figure) return;
 
-  const DOMAIN = [2018, 2027.5];
   const NOW = (function () {
     const d = new Date();
     const start = new Date(d.getFullYear(), 0, 1);
@@ -25,25 +24,25 @@
         {
           kind: "gene",
           exons: [
-            { start: 2018, end: 2020.37, label: "BS", href: "/#education",
+            { start: 2018, end: 2020.37, label: "BS", school: "Northeastern", href: "/#education",
               title: "BS in Mathematics, Northeastern University, 2020" },
-            { start: 2020.67, end: 2021.37, label: "MS", href: "/#education",
+            { start: 2020.67, end: 2021.37, label: "MS", school: "Northeastern", href: "/#education",
               title: "MS in Applied Mathematics, Northeastern University, 2021" },
-            { start: 2021.67, end: 2027.37, label: "PhD", href: "/#education",
+            { start: 2021.67, end: 2027.37, label: "PhD", school: "Harvard", href: "/#education",
               title: "PhD in Biomedical Informatics, Harvard University, expected May 2027" },
           ],
         },
       ]],
     },
     {
-      name: "Labs",
+      name: "Affiliations",
       cls: "t-labs",
       rows: [
         [
           { kind: "block", start: 2018.4, end: 2021.37, label: "Radivojac lab, Northeastern",
             href: "/#citation-impact", title: "Undergraduate researcher with Predrag Radivojac, Northeastern University, 2018 to 2021" },
-          { kind: "block", start: 2021.67, end: null, label: "Pinello lab, MGH and Broad",
-            href: "/#research", title: "Doctoral researcher with Luca Pinello, 2021 to present" },
+          { kind: "block", start: 2021.67, end: null, label: "Pinello lab, HMS, MGH, and Broad",
+            href: "/#research", title: "Pinello lab at Harvard Medical School, Massachusetts General Hospital, and the Broad Institute, 2021 to present" },
         ],
         [
           { kind: "block", start: 2020.5, end: 2021.6, label: "Dubach lab, MGH",
@@ -52,9 +51,8 @@
       ],
     },
     {
-      // Papers (circles) and talks (diamonds) share one row: separately each was
-      // mostly empty, and they cluster in the same years.
-      name: "Papers, talks",
+      // Papers (circles) and presentations (diamonds) share one row.
+      name: "Research",
       cls: "t-papers",
       rows: [[
         { kind: "lollipop", at: 2020.1, href: "/#citation-impact",
@@ -67,10 +65,16 @@
           title: "PAMmla predicts which DNA motifs Cas9 recognizes (Nature, 2025)" },
         { kind: "lollipop", at: 2026.17, href: "/#crispr-clear",
           title: "Mapping the CD19 enhancer with CRISPR-CLEAR (Nature Communications, 2026)" },
-        // PPI Recorder has no public posting date, so it has no marker here.
-        // Add one when the preprint goes up.
+        // Add a paper marker for PPI Recorder when the preprint goes up.
         { kind: "lollipop", at: 2026.94, open: true, href: "/#varaccess",
           title: "Measuring chromatin accessibility with varACCESS (bioRxiv preprint, December 2026)" },
+        { kind: "diamond", at: 2019.93, href: "/#talk-cagi-2019",
+          title: "Talk and poster on missense variation and post-translational modifications, CAGI* Workshop, December 6–8, 2019" },
+        { kind: "diamond", at: 2020.53, href: "/#talk-ismb-2020",
+          title: "Virtual poster on the citation impact of computational biology conferences, ISMB, July 13–16, 2020" },
+        // Place presentations with year-only dates at midyear.
+        { kind: "diamond", at: 2023.5, href: "/#talk-nlm-2023",
+          title: "First PPI Recorder poster at the NLM T15 Training Conference, 2023" },
         { kind: "diamond", at: 2026.54, href: "/#talk-ismb-2026",
           title: "PPI Recorder talk at ISMB, July 2026" },
         { kind: "diamond", at: 2026.79, href: "/#talk-necb-2026",
@@ -79,9 +83,18 @@
     },
   ];
 
+  // Leave room for the last year label and keep earlier years legible as new dates arrive.
+  const dates = TRACKS.flatMap(track => track.rows.flat())
+    .flatMap(item => item.exons || [item])
+    .flatMap(item => item.at == null ? [item.start, item.end ?? NOW] : [item.at]);
+  const firstYear = Math.floor(Math.min(...dates));
+  const latest = Math.max(...dates);
+  const lastYear = Math.floor(latest);
+  const DOMAIN = [firstYear, Math.max(lastYear + 0.5, latest)];
+
   const LEFT = 68;        // width of the column of track names
   const RIGHT = 10;
-  const MIN_WIDTH = 680;
+  const MIN_WIDTH = Math.max(680, LEFT + RIGHT + Math.ceil(63 * (DOMAIN[1] - DOMAIN[0])));
   const RULER_H = 30;
   const EXON_H = 9;
   const GENE_ROW_H = 31;  // box, gap, label, gap
@@ -91,7 +104,6 @@
 
   const scroll = figure.querySelector(".track-scroll");
   const readout = figure.querySelector(".track-readout");
-  const readoutDefault = readout ? readout.textContent : "";
   let lastWidth = 0;
   let first = true;
 
@@ -111,10 +123,10 @@
     const link = function (f, inner) {
       return '<a href="' + esc(f.href) + '" aria-label="' + esc(f.title) + '" data-title="' + esc(f.title) + '">' + inner + "</a>";
     };
-    const label = function (text, lx, ly) {
+    const label = function (text, lx, ly, right = W - 2) {
       const w = text.length * CHAR_W;
-      if (lx + w > W - 2) {
-        return '<text class="t-label" x="' + r(W - 2) + '" y="' + ly + '" text-anchor="end">' + esc(text) + "</text>";
+      if (lx + w > right) {
+        return '<text class="t-label" x="' + r(right) + '" y="' + ly + '" text-anchor="end">' + esc(text) + "</text>";
       }
       return '<text class="t-label" x="' + r(lx) + '" y="' + ly + '">' + esc(text) + "</text>";
     };
@@ -139,15 +151,17 @@
       body.push('<g class="' + track.cls + '">');
       track.rows.forEach(function (row) {
         const isMarks = row[0].kind === "lollipop" || row[0].kind === "diamond";
-        const rowH = isMarks ? MARK_ROW_H : GENE_ROW_H;
+        const rowH = isMarks ? MARK_ROW_H : GENE_ROW_H + (row[0].kind === "gene" ? 17 : 0);
 
-        row.forEach(function (f) {
+        const items = isMarks ? row.slice().sort((a, b) => a.at - b.at) : row;
+        items.forEach(function (f, i) {
           if (f.kind === "gene") {
             const mid = y + EXON_H / 2;
             const g0 = x(f.exons[0].start);
             const g1 = x(f.exons[f.exons.length - 1].end);
             body.push('<line class="t-intron" x1="' + r(g0) + '" y1="' + mid + '" x2="' + r(g1) + '" y2="' + mid + '"/>');
-            f.exons.forEach(function (e) {
+            let schoolStart = g0;
+            f.exons.forEach(function (e, index) {
               const x0 = x(e.start);
               const x1 = x(e.end);
               const solidEnd = Math.min(x1, x(NOW));
@@ -158,23 +172,26 @@
               if (solidEnd > x0) {
                 inner += '<rect class="t-exon" x="' + r(x0) + '" y="' + y + '" width="' + r(solidEnd - x0) + '" height="' + EXON_H + '"/>';
               }
-              inner += label(e.label, x0, y + EXON_H + 13);
+              inner += label(e.label, x0, y + EXON_H + 13, x1);
               body.push(link(e, inner));
+              const next = f.exons[index + 1];
+              if (!next || next.school !== e.school) {
+                body.push('<line class="t-tick-minor" x1="' + r(schoolStart) + '" x2="' + r(x1) + '" y1="' + (y + 27) + '" y2="' + (y + 27) + '"/>');
+                body.push('<g pointer-events="none">' + label(e.school, schoolStart, y + 40, x1) + '</g>');
+                if (next) schoolStart = x(next.start);
+              }
             });
           } else if (f.kind === "block") {
             const x0 = x(f.start);
             const x1 = x(f.end === null ? NOW : f.end);
             const lw = f.label.length * CHAR_W;
-            // A span that runs to today and is shorter than its label gets the
-            // label right-aligned to its end, so the "today" line does not cross it.
+            // Keep ongoing labels inside the visible date range.
             const tight = f.end === null && lw > x1 - x0;
             const hitX = tight ? x1 - lw : x0;
             const inner =
               '<rect class="t-hit" x="' + r(hitX) + '" y="' + (y - 4) + '" width="' + r(Math.max(x1 - x0, lw)) + '" height="' + (rowH - 2) + '"/>' +
               '<rect class="t-exon" x="' + r(x0) + '" y="' + y + '" width="' + r(Math.max(x1 - x0, 3)) + '" height="' + EXON_H + '"/>' +
-              (tight
-                ? '<text class="t-label" x="' + r(x1) + '" y="' + (y + EXON_H + 13) + '" text-anchor="end">' + esc(f.label) + "</text>"
-                : label(f.label, x0, y + EXON_H + 13));
+              label(f.label, x0, y + EXON_H + 13, tight ? x1 : W - 2);
             body.push(link(f, inner));
           } else {
             const cx = r(x(f.at));
@@ -186,10 +203,13 @@
             } else {
               head = '<circle class="t-head' + (f.open ? " t-head-open" : "") + '" cx="' + cx + '" cy="' + headY + '" r="4.5"/>';
             }
-            // Talks sit in the papers row, so they carry their own color.
+            // Presentations share the papers row, so they carry their own color.
             const markCls = f.kind === "diamond" ? "t-mark t-talks" : "t-mark";
+            // Stop each click target halfway to its neighbors in crowded years.
+            const left = i === 0 ? cx - 12 : Math.max(cx - 12, r(x((items[i - 1].at + f.at) / 2)));
+            const right = i === items.length - 1 ? cx + 12 : Math.min(cx + 12, r(x((f.at + items[i + 1].at) / 2)));
             const inner =
-              '<circle class="t-hit" cx="' + cx + '" cy="' + (y + rowH / 2 - 3) + '" r="12"/>' +
+              '<rect class="t-hit" x="' + left + '" y="' + y + '" width="' + r(right - left) + '" height="24"/>' +
               '<g class="' + markCls + '"><line class="t-stem" x1="' + cx + '" y1="' + base + '" x2="' + cx + '" y2="' + (headY + 4.5) + '"/>' + head + "</g>";
             body.push(link(f, inner));
           }
@@ -205,15 +225,10 @@
       y += TRACK_GAP;
     });
 
-    const H = y + 10;
-    const nx = r(x(NOW));
-    if (NOW < DOMAIN[1]) {
-      out.push('<line class="t-today" x1="' + nx + '" y1="' + (RULER_H - 8) + '" x2="' + nx + '" y2="' + (H - 14) + '"/>');
-      out.push('<text class="t-year" x="' + (nx - 4) + '" y="' + (H - 3) + '" text-anchor="end">today</text>');
-    }
+    const H = y;
 
     scroll.innerHTML =
-      '<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Education, labs, papers, and talks from 2018 to 2027" width="' + W + '" height="' + H +
+      '<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Education, affiliations, papers, talks, and posters from ' + firstYear + ' to ' + lastYear + '" width="' + W + '" height="' + H +
       '" viewBox="0 0 ' + W + " " + H + '">' +
       out.join("") + body.join("") +
       '<rect class="t-cover" x="' + LEFT + '" y="' + RULER_H + '" width="' + (W - LEFT) + '" height="' + (H - RULER_H) + '" pointer-events="none"/>' +
@@ -236,11 +251,11 @@
 
   function show(e) {
     const a = e.target.closest && e.target.closest("a[data-title]");
-    if (a && readout) readout.textContent = a.getAttribute("data-title");
+    if (readout) readout.textContent = a ? a.getAttribute("data-title") : "";
   }
 
   function reset() {
-    if (readout) readout.textContent = readoutDefault;
+    if (readout) readout.textContent = "";
   }
 
   figure.hidden = false;
