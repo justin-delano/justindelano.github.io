@@ -131,7 +131,7 @@
       return '<text class="t-label" x="' + r(lx) + '" y="' + ly + '">' + esc(text) + "</text>";
     };
 
-    // Ruler: one labelled tick per year, a minor tick at each half year.
+    // Ruler: one labeled tick per year, a minor tick at each half year.
     out.push('<line class="t-axis" x1="' + LEFT + '" y1="' + (RULER_H - 8) + '" x2="' + (W - RIGHT) + '" y2="' + (RULER_H - 8) + '"/>');
     for (let yr = Math.ceil(DOMAIN[0]); yr <= Math.floor(DOMAIN[1]); yr++) {
       const tx = r(x(yr));
