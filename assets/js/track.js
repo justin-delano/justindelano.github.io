@@ -302,6 +302,13 @@
       // On narrow screens the strip scrolls; start at the recent end.
       scroll.scrollLeft = scroll.scrollWidth;
     }
+    edges();
+  }
+
+  // Mark the sides where the strip runs on past the view, so they can fade.
+  function edges() {
+    scroll.classList.toggle("is-cut-left", scroll.scrollLeft > 1);
+    scroll.classList.toggle("is-cut-right", scroll.scrollLeft + scroll.clientWidth < scroll.scrollWidth - 1);
   }
 
   function mark(a) {
@@ -330,6 +337,7 @@
     window.addEventListener("resize", draw);
   }
 
+  scroll.addEventListener("scroll", edges, { passive: true });
   scroll.addEventListener("mouseover", show);
   scroll.addEventListener("focusin", show);
   scroll.addEventListener("mouseleave", reset);
