@@ -1,6 +1,6 @@
 /* justindelano.com
    Order: fonts, tokens, base, page frame, intro, sections, rows,
-   publications, project pages, track, base edit, motion, print. */
+   publications, project pages, track, motion, print. */
 
 /* ---------- Fonts (self-hosted, SIL OFL; licences in /assets/fonts) ---------- */
 
@@ -40,7 +40,7 @@
   --wash: #f3f4f6;       /* quiet fill behind code and figures */
   --link: #1a4fbf;       /* the one link color */
 
-  /* Nucleotide colors: the track's categories, and the C-to-T edit on the name. */
+  /* Nucleotide colors for the timeline categories. */
   --base-a: #2c8a4b;     /* training */
   --base-c: #2a5fd0;     /* labs */
   --base-g: #b8700d;     /* talks */
@@ -833,39 +833,6 @@ code {
   to   { transform: scaleX(0); }
 }
 
-/* ---------- Base edit on the name: a C-to-T conversion, once on load ---------- */
-
-.edit {
-  position: relative;
-  display: inline-block;
-}
-
-.edit::before {
-  content: "c" / "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  translate: -50% 0;
-  color: var(--base-c);
-  opacity: 0;
-  animation: edit-from 1500ms 500ms both;
-}
-
-.edit-to {
-  animation: edit-to 1500ms 500ms both;
-}
-
-@keyframes edit-from {
-  0%, 42% { opacity: 1; }
-  52%, 100% { opacity: 0; }
-}
-
-@keyframes edit-to {
-  0%, 42% { opacity: 0; color: var(--base-t); }
-  52%, 78% { opacity: 1; color: var(--base-t); }
-  100% { opacity: 1; color: var(--ink); }
-}
-
 /* ---------- Motion ---------- */
 
 @view-transition {
@@ -883,10 +850,6 @@ code {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  .edit::before {
-    display: none;
   }
 
   @view-transition {
@@ -915,14 +878,6 @@ code {
   .skip,
   .more {
     display: none;
-  }
-
-  .edit::before {
-    display: none;
-  }
-
-  .edit-to {
-    animation: none;
   }
 
   .section {
