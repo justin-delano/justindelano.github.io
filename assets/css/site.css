@@ -476,8 +476,10 @@ code {
   text-decoration-color: currentColor;
 }
 
+/* Text runs under the label column too, so every row wraps at the same width. */
 .rows p {
-  grid-column: 1;
+  grid-column: 1 / -1;
+  max-width: 39rem;
   margin: 0.2rem 0 0;
   font-size: 1.1875rem;
   line-height: 1.45;
@@ -491,7 +493,7 @@ code {
 }
 
 .rows p.meta {
-  grid-column: 1;
+  grid-column: 1 / -1;
   grid-row: auto;
   text-align: left;
   white-space: normal;
