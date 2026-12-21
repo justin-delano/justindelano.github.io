@@ -98,6 +98,7 @@
   const MIN_WIDTH = Math.max(680, LEFT + RIGHT + Math.ceil(63 * (DOMAIN[1] - DOMAIN[0])));
   const RULER_H = 30;
   const EXON_H = 9;
+  const POINT = 6;        // length of the pointed end of a bar
   const GENE_ROW_H = 31;  // box, gap, label, gap
   const MARK_ROW_H = 30;
   const TRACK_GAP = 8;
@@ -127,6 +128,16 @@
     let key = 0;
     const link = function (f, k, inner) {
       return '<a href="' + esc(f.href) + '" data-k="' + k + '" aria-label="' + esc(f.title) + '" data-title="' + esc(f.title) + '">' + inner + "</a>";
+    };
+    // A bar is a rectangle, or comes to a point at its right end the way a
+    // browser draws the last exon of a transcript.
+    const bar = function (cls, x0, x1, top, h, pointed) {
+      if (!pointed) {
+        return '<rect class="' + cls + '" x="' + r(x0) + '" y="' + top + '" width="' + r(x1 - x0) + '" height="' + h + '"/>';
+      }
+      const tip = r(x1 - Math.min(POINT, x1 - x0));
+      return '<path class="' + cls + '" d="M' + r(x0) + " " + top + "H" + tip + "L" + r(x1) + " " + (top + h / 2) +
+        "L" + tip + " " + (top + h) + "H" + r(x0) + 'z"/>';
     };
     // Labels are HTML laid over the drawing. Each sits in a box as wide as
     // its bar and sticks to the left edge of the view while the bar is in it.
@@ -177,12 +188,14 @@
               const x1 = x(e.end);
               const solidEnd = Math.min(x1, x(NOW));
               const k = key++;
+              // Only the last exon is pointed, at whichever part reaches its end.
+              const last = index === f.exons.length - 1;
               let inner = '<rect class="t-hit" x="' + r(x0) + '" y="' + (y - 4) + '" width="' + r(x1 - x0) + '" height="' + (rowH - 2) + '"/>';
               if (x1 > solidEnd) {
-                inner += '<rect class="t-exon-open" x="' + r(solidEnd) + '" y="' + (y + 0.5) + '" width="' + r(x1 - solidEnd) + '" height="' + (EXON_H - 1) + '"/>';
+                inner += bar("t-exon-open", solidEnd, x1, y + 0.5, EXON_H - 1, last);
               }
               if (solidEnd > x0) {
-                inner += '<rect class="t-exon" x="' + r(x0) + '" y="' + y + '" width="' + r(solidEnd - x0) + '" height="' + EXON_H + '"/>';
+                inner += bar("t-exon", x0, solidEnd, y, EXON_H, last && x1 <= solidEnd);
               }
               labels.push(label(e.label, x0, y + EXON_H + 13, x1, x1, k));
               body.push(link(e, k, inner));
@@ -203,7 +216,7 @@
             const k = key++;
             const inner =
               '<rect class="t-hit" x="' + r(hitX) + '" y="' + (y - 4) + '" width="' + r(Math.max(x1 - x0, lw)) + '" height="' + (rowH - 2) + '"/>' +
-              '<rect class="t-exon" x="' + r(x0) + '" y="' + y + '" width="' + r(Math.max(x1 - x0, 3)) + '" height="' + EXON_H + '"/>';
+              bar("t-exon", x0, x0 + Math.max(x1 - x0, 3), y, EXON_H, true);
             labels.push(label(f.label, x0, y + EXON_H + 13, x1, tight ? x1 : W - 2, k));
             body.push(link(f, k, inner));
           } else {
