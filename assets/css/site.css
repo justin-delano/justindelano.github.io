@@ -756,6 +756,13 @@ code {
   margin: 0;
 }
 
+/* The link onward at the foot of a project page. */
+.next {
+  margin-top: 1.5rem;
+  font: 400 0.92rem/1.4 var(--sans);
+  color: var(--ink-soft);
+}
+
 /* On the homepage the list runs the width of its section, like the rows. */
 .section .facts {
   margin-top: 0;
