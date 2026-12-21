@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>jdgenometracks &ndash; Justin Delano</title>
-  <meta name="description" content="With jdgenometracks, you can plot BED and bedGraph files in Python and use the same tracks for interactive Plotly plots and static Matplotlib figures.">
+  <meta name="description" content="I wrote jdgenometracks to plot BED and bedGraph files in Python. The same tracks work for interactive Plotly plots and static Matplotlib figures.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://justindelano.com/software/jdgenometracks/">
@@ -32,41 +32,21 @@
     <div class="page-head">
       <p class="crumb"><a href="/#software">Software</a></p>
       <h1>jdgenometracks</h1>
-      <p class="statement">I wrote jdgenometracks so I could explore genomic data in Plotly and reuse the same track definitions to make a figure in Matplotlib.</p>
+      <p class="statement">I wrote jdgenometracks so I could explore genomic tracks in Plotly and then draw the same tracks in Matplotlib for a paper.</p>
       <p class="meta">2024. Version 0.2.1 on PyPI.</p>
     </div>
 
+    <figure class="figure">
+      <a href="/assets/images/crispr-clear-fig2.png">
+        <img src="/assets/images/crispr-clear-fig2.png" alt="Stacked tracks across a 346-base-pair enhancer: guide RNA scores from CRISPR-SURF, per-base effects from CRISPR-Millipede, transcription factor motifs, and conservation, with shaded bands running through all of them." width="2001" height="2375">
+      </a>
+      <figcaption class="meta">Panels a to c were drawn with jdgenometracks. The blue and orange bands run through every track, so you can see where the count-based and allele-based analyses agree. Figure 2 from Becerra, Wittibschlager, Patel, Kutschat, Delano et al., &ldquo;Nucleotide-resolution mapping of regulatory elements via allelic readout of tiled base editing,&rdquo; <i>Nature Communications</i> 17:3398 (2026). Reproduced unmodified under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption>
+    </figure>
+
     <div class="prose">
-      <p>For the <a href="/research/crispr-clear/">CRISPR-CLEAR</a> paper, I needed to compare results from two analyses of the same screen. Lining up the plots by genomic position made it easy to see where the two methods agreed.</p>
-      <p>The package reads BED and bedGraph files. You can draw points, lines, or boxes, add axes and spacers, and put samples or regions side by side.</p>
-      <h2>Plotting a signal and its peaks</h2>
-      <p>This example plots the signal from a bedGraph file above the peaks from a BED file. Both tracks share a genomic axis.</p>
-
-<pre><code>import jdgenometracks as jdg
-
-tracks = [
-    jdg.TrackFactory.create_track(
-        file_path="signal.bedgraph",
-        track_name="Signal",
-        track_type="bedgraph",
-        plot_type="points",
-    ),
-    jdg.TrackFactory.create_track(
-        file_path="peaks.bed",
-        track_name="Peaks",
-        track_type="bed",
-    ),
-    jdg.TrackFactory.create_track(
-        track_name="Axis",
-        track_type="axis",
-        axis_type="verbose",
-    ),
-]
-
-fig = jdg.PlotlyPlotter(tracks, total_height=800).plot_all_tracks()
-fig.show()</code></pre>
-
-      <p>To make a static figure in Matplotlib, pass the same <code>tracks</code> list to <code>jdg.MPLPlotter</code>.</p>
+      <p>For the <a href="/research/crispr-clear/">CRISPR-CLEAR</a> paper, I needed to compare two analyses of the same screen. One scores guide RNAs and the other scores individual DNA changes. Plotting both against genomic position showed where they agreed.</p>
+      <p>I designed the package around a list of tracks. Each track names a file and says how to draw it, and the genomic axis is one more track in the list. The same list goes to a Plotly plotter while I&rsquo;m exploring and to a Matplotlib plotter when the figure is final.</p>
+      <p>It reads BED and bedGraph files and can draw points, lines, or boxes. Samples or regions can also sit side by side.</p>
     </div>
 
     <dl class="facts">
