@@ -664,6 +664,15 @@ code {
   margin-top: 1rem;
 }
 
+/* The role line sits directly under the venue and date. */
+.page-head .role {
+  margin-top: 0.2rem;
+}
+
+.page-head .role span {
+  color: var(--ink);
+}
+
 .crumb {
   font: 400 0.88rem/1.4 var(--sans);
   margin-bottom: 1rem;
