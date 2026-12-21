@@ -872,6 +872,8 @@ code {
   margin-top: 0.125rem;
   font-size: 0.8rem;
   text-align: center;
+  /* A description that wraps breaks into lines of even length. */
+  text-wrap: balance;
 }
 
 .track-legend {
