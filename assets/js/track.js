@@ -102,11 +102,13 @@
   const MARK_ROW_H = 30;
   const TRACK_GAP = 8;
   const CHAR_W = 6.1;     // rough advance of the 11px label face
+  const LABEL_RISE = 11;  // from the top of a label box down to its baseline
 
   const scroll = figure.querySelector(".track-scroll");
   const readout = figure.querySelector(".track-readout");
   let lastWidth = 0;
   let first = true;
+  let hot = [];           // labels underlined for the link under the pointer
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -121,15 +123,22 @@
     };
     const r = function (n) { return Math.round(n * 10) / 10; };
     const out = [];
-    const link = function (f, inner) {
-      return '<a href="' + esc(f.href) + '" aria-label="' + esc(f.title) + '" data-title="' + esc(f.title) + '">' + inner + "</a>";
+    const labels = [];
+    let key = 0;
+    const link = function (f, k, inner) {
+      return '<a href="' + esc(f.href) + '" data-k="' + k + '" aria-label="' + esc(f.title) + '" data-title="' + esc(f.title) + '">' + inner + "</a>";
     };
-    const label = function (text, lx, ly, right = W - 2) {
+    // Labels are HTML laid over the drawing. Each sits in a box as wide as
+    // its bar and sticks to the left edge of the view while the bar is in it.
+    // end is where the bar stops, limit is as far right as the text may run,
+    // and k ties the label to its link.
+    const label = function (text, lx, ly, end, limit, k) {
       const w = text.length * CHAR_W;
-      if (lx + w > right) {
-        return '<text class="t-label" x="' + r(right) + '" y="' + ly + '" text-anchor="end">' + esc(text) + "</text>";
+      const attrs = (k == null ? "" : ' data-k="' + k + '"') + ' style="top:' + (ly - LABEL_RISE) + "px;";
+      if (lx + w > limit) {
+        return "<div" + attrs + "right:" + r(W - limit) + 'px"><span>' + esc(text) + "</span></div>";
       }
-      return '<text class="t-label" x="' + r(lx) + '" y="' + ly + '">' + esc(text) + "</text>";
+      return "<div" + attrs + "left:" + r(lx - NAMES_W) + "px;width:" + r(Math.max(end - lx, 0)) + 'px"><span>' + esc(text) + "</span></div>";
     };
 
     // Ruler: one labeled tick per year, a minor tick at each half year.
@@ -167,6 +176,7 @@
               const x0 = x(e.start);
               const x1 = x(e.end);
               const solidEnd = Math.min(x1, x(NOW));
+              const k = key++;
               let inner = '<rect class="t-hit" x="' + r(x0) + '" y="' + (y - 4) + '" width="' + r(x1 - x0) + '" height="' + (rowH - 2) + '"/>';
               if (x1 > solidEnd) {
                 inner += '<rect class="t-exon-open" x="' + r(solidEnd) + '" y="' + (y + 0.5) + '" width="' + r(x1 - solidEnd) + '" height="' + (EXON_H - 1) + '"/>';
@@ -174,12 +184,12 @@
               if (solidEnd > x0) {
                 inner += '<rect class="t-exon" x="' + r(x0) + '" y="' + y + '" width="' + r(solidEnd - x0) + '" height="' + EXON_H + '"/>';
               }
-              inner += label(e.label, x0, y + EXON_H + 13, x1);
-              body.push(link(e, inner));
+              labels.push(label(e.label, x0, y + EXON_H + 13, x1, x1, k));
+              body.push(link(e, k, inner));
               const next = f.exons[index + 1];
               if (!next || next.school !== e.school) {
                 body.push('<line class="t-tick-minor" x1="' + r(schoolStart) + '" x2="' + r(x1) + '" y1="' + (y + 27) + '" y2="' + (y + 27) + '"/>');
-                body.push('<g pointer-events="none">' + label(e.school, schoolStart, y + 40, x1) + '</g>');
+                labels.push(label(e.school, schoolStart, y + 40, x1, x1));
                 if (next) schoolStart = x(next.start);
               }
             });
@@ -190,11 +200,12 @@
             // Keep ongoing labels inside the visible date range.
             const tight = f.end === null && lw > x1 - x0;
             const hitX = tight ? x1 - lw : x0;
+            const k = key++;
             const inner =
               '<rect class="t-hit" x="' + r(hitX) + '" y="' + (y - 4) + '" width="' + r(Math.max(x1 - x0, lw)) + '" height="' + (rowH - 2) + '"/>' +
-              '<rect class="t-exon" x="' + r(x0) + '" y="' + y + '" width="' + r(Math.max(x1 - x0, 3)) + '" height="' + EXON_H + '"/>' +
-              label(f.label, x0, y + EXON_H + 13, tight ? x1 : W - 2);
-            body.push(link(f, inner));
+              '<rect class="t-exon" x="' + r(x0) + '" y="' + y + '" width="' + r(Math.max(x1 - x0, 3)) + '" height="' + EXON_H + '"/>';
+            labels.push(label(f.label, x0, y + EXON_H + 13, x1, tight ? x1 : W - 2, k));
+            body.push(link(f, k, inner));
           } else {
             const cx = r(x(f.at));
             const base = y + rowH - 6;
@@ -213,7 +224,7 @@
             const inner =
               '<rect class="t-hit" x="' + left + '" y="' + y + '" width="' + r(right - left) + '" height="24"/>' +
               '<g class="' + markCls + '"><line class="t-stem" x1="' + cx + '" y1="' + base + '" x2="' + cx + '" y2="' + (headY + 4.5) + '"/>' + head + "</g>";
-            body.push(link(f, inner));
+            body.push(link(f, key++, inner));
           }
         });
 
@@ -231,16 +242,18 @@
 
     // The track names sit in their own drawing, which stays at the left edge
     // while the strip scrolls underneath it.
+    hot = [];
     scroll.innerHTML =
       '<svg xmlns="http://www.w3.org/2000/svg" class="t-names" width="' + NAMES_W + '" height="' + H +
       '" viewBox="0 0 ' + NAMES_W + " " + H + '">' +
       '<rect class="t-names-bg" width="' + NAMES_W + '" height="' + H + '"/>' + names.join("") +
       "</svg>" +
-      '<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Education, affiliations, papers, talks, and posters from ' + firstYear + ' to ' + lastYear + '" width="' + (W - NAMES_W) + '" height="' + H +
+      '<div class="t-plot"><svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Education, affiliations, papers, talks, and posters from ' + firstYear + ' to ' + lastYear + '" width="' + (W - NAMES_W) + '" height="' + H +
       '" viewBox="' + NAMES_W + " 0 " + (W - NAMES_W) + " " + H + '">' +
       out.join("") + body.join("") +
       '<rect class="t-cover" x="' + LEFT + '" y="' + RULER_H + '" width="' + (W - LEFT) + '" height="' + (H - RULER_H) + '" pointer-events="none"/>' +
-      "</svg>";
+      "</svg>" +
+      '<div class="t-labels" aria-hidden="true">' + labels.join("") + "</div></div>";
   }
 
   function draw() {
@@ -257,13 +270,21 @@
     }
   }
 
+  function mark(a) {
+    hot.forEach(function (el) { el.classList.remove("is-hot"); });
+    hot = a ? Array.from(scroll.querySelectorAll('.t-labels [data-k="' + a.getAttribute("data-k") + '"]')) : [];
+    hot.forEach(function (el) { el.classList.add("is-hot"); });
+  }
+
   function show(e) {
     const a = e.target.closest && e.target.closest("a[data-title]");
     if (readout) readout.textContent = a ? a.getAttribute("data-title") : "";
+    mark(a);
   }
 
   function reset() {
     if (readout) readout.textContent = "";
+    mark(null);
   }
 
   figure.hidden = false;
