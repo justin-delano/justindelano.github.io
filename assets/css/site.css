@@ -496,6 +496,7 @@ code {
   text-align: left;
   white-space: normal;
   margin-top: 0.3rem;
+  font-size: 0.84rem;
 }
 
 @media (max-width: 34rem) {
