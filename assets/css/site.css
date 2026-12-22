@@ -53,7 +53,7 @@
   --sans: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
 
-  --page: 66rem;         /* outer frame */
+  --page: 74rem;         /* outer frame */
   --measure: 33em;       /* text column, about 68 characters */
   --gutter: 10.5rem;     /* column that holds section headings */
 }
