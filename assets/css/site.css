@@ -524,7 +524,7 @@ code {
 /* Text runs under the label column too, so every row wraps at the same width. */
 .rows p {
   grid-column: 1 / -1;
-  max-width: 39rem;
+  max-width: 44rem;
   margin: 0.2rem 0 0;
   text-wrap: pretty;
   font-size: 1.1875rem;
