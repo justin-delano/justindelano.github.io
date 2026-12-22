@@ -54,7 +54,7 @@
   --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
 
   --page: 74rem;         /* outer frame */
-  --measure: 33em;       /* text column, about 68 characters */
+  --measure: 36em;       /* text column, about 74 characters */
   --gutter: 10.5rem;     /* column that holds section headings */
 }
 
